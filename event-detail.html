@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Detalle de evento — FIERRO">
+  <title>Evento — FIERRO</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/event-detail.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+  <a href="#detail-content" class="skip-link">Saltar al contenido</a>
+
+  <!-- === NAV === -->
+  <nav class="nav">
+    <div class="nav__container">
+      <a href="index.html" class="nav__logo">FIERRO</a>
+
+      <button class="nav__hamburger" aria-label="Abrir menú" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav__links">
+        <a href="events.html" class="nav__link">Eventos</a>
+        <a href="create-event.html" class="nav__link">Crear evento</a>
+        <a href="brands.html" class="nav__link">Para Marcas</a>
+        <button class="btn btn--outline btn--sm" id="btn-ingresar">Ingresar</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- === 404 STATE === -->
+  <div id="not-found" hidden>
+    <div class="not-found container">
+      <p class="not-found__code">404</p>
+      <h1 class="not-found__title">Evento no encontrado</h1>
+      <p class="not-found__text">El evento que buscás no existe o fue dado de baja.</p>
+      <a href="events.html" class="btn btn--primary">Ver todos los eventos</a>
+    </div>
+  </div>
+
+  <!-- === DETAIL CONTENT === -->
+  <main id="detail-content" tabindex="-1">
+
+    <!-- Back link -->
+    <div class="detail-back-wrap container">
+      <a href="events.html" class="detail-back">
+        <span class="detail-back__arrow">←</span>
+        Volver a eventos
+      </a>
+    </div>
+
+    <!-- Hero image -->
+    <div class="detail-hero">
+      <img id="hero-img" class="detail-hero__img" src="" alt="Imagen del evento" width="1600" height="700" loading="eager">
+      <div class="detail-hero__overlay" aria-hidden="true"></div>
+      <div class="detail-hero__info">
+        <div class="detail-hero__inner">
+          <span class="detail-hero__tag" id="hero-tag"></span>
+          <h1 class="detail-hero__title" id="hero-title"></h1>
+          <a class="detail-hero__organizer" id="hero-organizer" href="profile.html?id=1"></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Two-column layout -->
+    <div class="container">
+      <div class="detail-layout">
+
+        <!-- Left: content column -->
+        <div class="detail-content-col">
+
+          <!-- Description -->
+          <section class="detail-section">
+            <h2 class="detail-section-title">Sobre el evento</h2>
+            <p class="detail-description" id="detail-description"></p>
+          </section>
+
+          <!-- Meeting point + map -->
+          <section class="detail-section">
+            <h2 class="detail-section-title">Punto de encuentro</h2>
+            <div class="detail-meeting-address">
+              <svg class="detail-meeting-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M8 1C5.791 1 4 2.791 4 5c0 3.5 4 9 4 9s4-5.5 4-9c0-2.209-1.791-4-4-4Z" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="8" cy="5" r="1.5" stroke="currentColor" stroke-width="1.2"/>
+              </svg>
+              <span id="detail-meeting-address"></span>
+            </div>
+            <div class="detail-map-wrap">
+              <iframe
+                id="detail-map"
+                class="detail-map"
+                src=""
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Mapa del punto de encuentro"
+              ></iframe>
+            </div>
+          </section>
+
+          <!-- Gallery -->
+          <section class="detail-section">
+            <h2 class="detail-section-title">Fotos del evento</h2>
+            <div id="gallery-empty" class="detail-gallery-empty">
+              <div class="detail-gallery-empty__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="4" y="10" width="40" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/>
+                  <circle cx="16" cy="21" r="4" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M4 32l10-8 8 6 6-5 16 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <p class="detail-gallery-empty__text">
+                Todavía no hay fotos de este evento.<br>
+                Las fotos se subirán después del evento.
+              </p>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Right: sidebar -->
+        <aside class="detail-sidebar">
+
+          <div class="detail-info-card">
+
+            <!-- Info items -->
+            <div class="detail-info-item">
+              <svg class="detail-info-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="1" y="2" width="14" height="13" rx="1" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M1 6h14M5 1v2M11 1v2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+              <div>
+                <p class="detail-info-label">Fecha</p>
+                <p class="detail-info-value" id="detail-date"></p>
+              </div>
+            </div>
+
+            <div class="detail-info-item">
+              <svg class="detail-info-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M8 1C5.791 1 4 2.791 4 5c0 3.5 4 9 4 9s4-5.5 4-9c0-2.209-1.791-4-4-4Z" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="8" cy="5" r="1.5" stroke="currentColor" stroke-width="1.2"/>
+              </svg>
+              <div>
+                <p class="detail-info-label">Ubicación</p>
+                <p class="detail-info-value" id="detail-location"></p>
+              </div>
+            </div>
+
+            <div class="detail-info-item">
+              <svg class="detail-info-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="6" cy="5" r="3" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M1 14c0-4 2.686-6 5-6s5 2 5 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M12 4c1.657 0 3 1.343 3 3s-1.343 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M15 14c0-2-1-4-3-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+              <div>
+                <p class="detail-info-label">Organizador</p>
+                <a class="detail-info-value detail-info-link" id="detail-organizer" href="profile.html?id=1"></a>
+              </div>
+            </div>
+
+            <div class="detail-info-item">
+              <svg class="detail-info-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M8 5v3l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+              <div>
+                <p class="detail-info-label">Tipo de moto</p>
+                <p class="detail-info-value" id="detail-type"></p>
+              </div>
+            </div>
+
+            <div class="detail-info-item" id="detail-brand-row" hidden>
+              <svg class="detail-info-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M8 1L2 3.5v4C2 11 4.8 13.9 8 15c3.2-1.1 6-4 6-7.5v-4L8 1z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <p class="detail-info-label">Exclusividad</p>
+                <p class="detail-info-value" id="detail-brand-exclusive"></p>
+              </div>
+            </div>
+
+            <hr class="detail-separator">
+
+            <div class="detail-inscriptos">
+              <span class="detail-inscriptos__count" id="detail-inscriptos">—</span>
+              <span class="detail-inscriptos__label">Inscriptos confirmados</span>
+            </div>
+
+            <hr class="detail-separator">
+
+            <!-- Weather widget -->
+            <div class="detail-weather" id="detail-weather">
+              <div class="detail-weather__header">
+                <svg class="detail-weather__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="12" cy="10" r="4" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M12 2v2M12 18v2M2 10h2M20 10h2M4.93 4.93l1.41 1.41M17.66 15.66l1.41 1.41M4.93 15.07l1.41-1.41M17.66 4.34l1.41-1.41" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M6 20a3 3 0 0 0 3 3h6a3 3 0 0 0 0-6H8.5A2.5 2.5 0 0 1 6 14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <span class="detail-weather__title">Clima para el día del evento</span>
+              </div>
+              <div class="detail-weather__content" id="detail-weather-content">
+                <p class="detail-weather__loading">Consultando clima…</p>
+              </div>
+            </div>
+
+            <hr class="detail-separator">
+
+            <div class="detail-sidebar-actions">
+              <button id="btn-enroll" class="btn btn--primary btn--lg">Inscribirme</button>
+              <button id="btn-share" class="btn btn--outline">Compartir evento</button>
+            </div>
+
+            <hr class="detail-separator">
+
+            <div class="detail-attendees">
+              <p class="detail-attendees__label">Quiénes van</p>
+              <div class="detail-attendees__avatars">
+                <a href="profile.html?id=1" class="detail-avatar-link" aria-label="Ver perfil de rider inscripto">
+                  <img class="detail-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Foto de perfil de rider inscripto" loading="lazy">
+                </a>
+                <a href="profile.html?id=1" class="detail-avatar-link" aria-label="Ver perfil de rider inscripto">
+                  <img class="detail-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80" alt="Foto de perfil de rider inscripto" loading="lazy">
+                </a>
+                <a href="profile.html?id=1" class="detail-avatar-link" aria-label="Ver perfil de rider inscripto">
+                  <img class="detail-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Foto de perfil de rider inscripto" loading="lazy">
+                </a>
+                <a href="profile.html?id=1" class="detail-avatar-link" aria-label="Ver perfil de rider inscripto">
+                  <img class="detail-avatar" src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&q=80" alt="Foto de perfil de rider inscripto" loading="lazy">
+                </a>
+              </div>
+              <p class="detail-attendees__more">y 18 riders más</p>
+            </div>
+
+          </div>
+
+        </aside>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- === ENROLL MODAL === -->
+  <div class="modal" id="enroll-modal" role="dialog" aria-modal="true" aria-labelledby="enroll-title">
+    <div class="modal__overlay" id="enroll-overlay"></div>
+    <div class="modal__panel">
+      <div class="modal__body">
+        <h2 class="modal__title" id="enroll-title">Inscripción</h2>
+        <p class="modal__organizer" id="enroll-event-name"></p>
+        <form id="enroll-form" class="enroll-modal__form" novalidate>
+          <div class="enroll-modal__field">
+            <label class="enroll-modal__label" for="enroll-name">Nombre completo</label>
+            <input class="enroll-modal__input" type="text" id="enroll-name" name="name" placeholder="Juan Rodríguez" required>
+          </div>
+          <div class="enroll-modal__field">
+            <label class="enroll-modal__label" for="enroll-email">Email</label>
+            <input class="enroll-modal__input" type="email" id="enroll-email" name="email" placeholder="juan@ejemplo.com" required>
+          </div>
+          <div class="enroll-modal__field">
+            <label class="enroll-modal__label" for="enroll-moto">Moto</label>
+            <input class="enroll-modal__input" type="text" id="enroll-moto" name="moto" placeholder="Honda CB500F 2022">
+          </div>
+          <div class="modal__footer">
+            <div style="display:flex;gap:var(--space-sm);">
+              <button type="submit" class="btn btn--primary" style="flex:1">Confirmar inscripción</button>
+              <button type="button" class="btn btn--outline" id="enroll-close">Cancelar</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- === TOAST === -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- === FOOTER === -->
+  <footer class="footer">
+    <div class="footer__grid">
+
+      <div class="footer__brand">
+        <a href="index.html" class="footer__logo">FIERRO</a>
+        <p class="footer__tagline">
+          Todos los caminos.<br>Un solo lugar.
+        </p>
+        <nav class="footer__social" aria-label="Redes sociales">
+          <a href="#" class="footer__social-link" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+          <a href="#" class="footer__social-link" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+          </a>
+          <a href="#" class="footer__social-link" aria-label="Twitter/X">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+        </nav>
+      </div>
+
+      <div>
+        <p class="footer__col-title">Plataforma</p>
+        <ul class="footer__nav-links">
+          <li><a href="events.html" class="footer__nav-link">Eventos</a></li>
+          <li><a href="create-event.html" class="footer__nav-link">Crear evento</a></li>
+          <li><a href="brands.html" class="footer__nav-link">Para Marcas</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer__col-title">Legal</p>
+        <ul class="footer__nav-links">
+          <li><a href="#" class="footer__nav-link">Términos de uso</a></li>
+          <li><a href="#" class="footer__nav-link">Privacidad</a></li>
+          <li><a href="#" class="footer__nav-link">Contacto</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer__bottom">
+      &copy; 2025 FIERRO. Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <script src="js/events-data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/event-detail.js" defer></script>
+  <script src="js/auth.js" defer></script>
+
+  <!-- AUTH MODAL -->
+  <div class="auth-modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" hidden>
+    <div class="auth-modal__overlay" id="auth-overlay"></div>
+    <div class="auth-modal__panel">
+
+      <button class="auth-modal__close" id="auth-close" aria-label="Cerrar sesión">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M15 5L5 15M5 5l10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div class="auth-modal__logo" aria-hidden="true">FIERRO</div>
+      <h2 class="auth-modal__title" id="auth-modal-title">Tu plataforma motoquera</h2>
+
+      <div class="auth-tabs" role="tablist" aria-label="Modo de acceso">
+        <button class="auth-tab auth-tab--active" role="tab" data-tab="login" aria-selected="true" id="tab-login">INGRESAR</button>
+        <button class="auth-tab" role="tab" data-tab="register" aria-selected="false" id="tab-register">REGISTRARSE</button>
+      </div>
+
+      <!-- Panel: Login -->
+      <div class="auth-panel" id="auth-panel-login" role="tabpanel" aria-labelledby="tab-login">
+        <form class="auth-form" id="form-login" novalidate>
+          <div class="auth-field">
+            <label class="auth-label" for="login-email">Email</label>
+            <input class="auth-input" type="email" id="login-email" name="email" autocomplete="email" required aria-required="true" placeholder="tu@email.com">
+          </div>
+          <div class="auth-field">
+            <label class="auth-label" for="login-password">Contraseña</label>
+            <input class="auth-input" type="password" id="login-password" name="password" autocomplete="current-password" required aria-required="true" placeholder="Tu contraseña">
+            <a href="#" class="auth-forgot">¿Olvidaste tu contraseña?</a>
+          </div>
+          <button type="submit" class="btn btn--primary auth-submit">INGRESAR</button>
+        </form>
+        <div class="auth-divider"><span>o</span></div>
+        <button class="auth-google" type="button">
+          <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z" fill="#4285F4"/>
+            <path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.909-2.259c-.806.54-1.837.86-3.047.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z" fill="#34A853"/>
+            <path d="M3.964 10.71c-.18-.54-.282-1.117-.282-1.71s.102-1.17.282-1.71V4.958H.957C.347 6.173 0 7.548 0 9s.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/>
+            <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z" fill="#EA4335"/>
+          </svg>
+          Continuar con Google
+        </button>
+      </div>
+
+      <!-- Panel: Registro -->
+      <div class="auth-panel" id="auth-panel-register" role="tabpanel" aria-labelledby="tab-register" hidden>
+        <form class="auth-form" id="form-register" novalidate>
+          <div class="auth-field">
+            <label class="auth-label" for="reg-nombre">Nombre completo</label>
+            <input class="auth-input" type="text" id="reg-nombre" name="nombre" autocomplete="name" required aria-required="true" placeholder="Martín Rodríguez">
+          </div>
+          <div class="auth-field">
+            <label class="auth-label" for="reg-email">Email</label>
+            <input class="auth-input" type="email" id="reg-email" name="email" autocomplete="email" required aria-required="true" placeholder="tu@email.com">
+          </div>
+          <div class="auth-field">
+            <label class="auth-label" for="reg-password">Contraseña</label>
+            <input class="auth-input" type="password" id="reg-password" name="password" autocomplete="new-password" required aria-required="true" placeholder="Mínimo 8 caracteres">
+            <span class="auth-hint">Al menos 8 caracteres</span>
+          </div>
+          <fieldset class="auth-field auth-tipo-fieldset">
+            <legend class="auth-label">Soy...</legend>
+            <div class="auth-tipo-grid">
+              <label class="auth-tipo-card">
+                <input type="radio" name="tipo" value="rider" checked>
+                <span class="auth-tipo-card__inner">
+                  <span class="auth-tipo-card__title">Rider</span>
+                  <span class="auth-tipo-card__desc">Quiero inscribirme a eventos y llevar el registro de mis rutas</span>
+                </span>
+              </label>
+              <label class="auth-tipo-card">
+                <input type="radio" name="tipo" value="organizer">
+                <span class="auth-tipo-card__inner">
+                  <span class="auth-tipo-card__title">Organizador / Club</span>
+                  <span class="auth-tipo-card__desc">Quiero crear y gestionar eventos para la comunidad</span>
+                </span>
+              </label>
+              <label class="auth-tipo-card">
+                <input type="radio" name="tipo" value="brand">
+                <span class="auth-tipo-card__inner">
+                  <span class="auth-tipo-card__title">Marca</span>
+                  <span class="auth-tipo-card__desc">Quiero llegar a riders y patrocinar eventos</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+          <button type="submit" class="btn btn--primary auth-submit">CREAR CUENTA</button>
+        </form>
+        <div class="auth-divider"><span>o</span></div>
+        <button class="auth-google" type="button">
+          <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z" fill="#4285F4"/>
+            <path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.909-2.259c-.806.54-1.837.86-3.047.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z" fill="#34A853"/>
+            <path d="M3.964 10.71c-.18-.54-.282-1.117-.282-1.71s.102-1.17.282-1.71V4.958H.957C.347 6.173 0 7.548 0 9s.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/>
+            <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z" fill="#EA4335"/>
+          </svg>
+          Registrarse con Google
+        </button>
+      </div>
+
+      <!-- Panel: Éxito -->
+      <div class="auth-panel auth-panel--success" id="auth-panel-success" hidden>
+        <div class="auth-success__check" aria-hidden="true">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2"/>
+            <path d="M14 24l7 7 13-14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="auth-success__title">Cuenta creada</h3>
+        <p class="auth-success__text">Siguiente paso: completá tu perfil para que otros riders te conozcan.</p>
+        <a href="onboarding.html" class="btn btn--primary auth-submit">COMPLETAR MI PERFIL</a>
+        <button type="button" class="auth-skip" id="auth-skip">Hacerlo después</button>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

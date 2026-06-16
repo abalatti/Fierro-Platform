@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FIERRO para Marcas — Llegá directo a la comunidad motoquera más grande de Argentina.">
+  <title>Para Marcas — FIERRO</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/brands.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Saltar al contenido</a>
+
+  <!-- === NAV === -->
+  <nav class="nav">
+    <div class="nav__container">
+      <a href="index.html" class="nav__logo">FIERRO</a>
+
+      <button class="nav__hamburger" aria-label="Abrir menú" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav__links">
+        <a href="events.html" class="nav__link">Eventos</a>
+        <a href="create-event.html" class="nav__link">Crear evento</a>
+        <a href="brands.html" class="nav__link">Para Marcas</a>
+        <button class="btn btn--outline btn--sm" id="btn-ingresar">Ingresar</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+
+    <!-- === HERO === -->
+    <section class="brands-hero">
+      <div class="container">
+        <span class="brands-hero__eyebrow">Para marcas</span>
+        <h1 class="brands-hero__title">TU MARCA.<br>DONDE ESTÁN<br>LOS RIDERS.</h1>
+        <p class="brands-hero__subtitle">
+          FIERRO es la comunidad motoquera más grande de Argentina.
+          Llegá directo a compradores que ya eligieron este estilo de vida.
+        </p>
+        <a href="#contact" class="btn btn--primary btn--lg js-scroll-contact">Quiero saber más</a>
+
+        <div class="brands-stats">
+          <div>
+            <span class="brands-stat__number">2.400+</span>
+            <span class="brands-stat__label">riders registrados</span>
+          </div>
+          <div>
+            <span class="brands-stat__number">40+</span>
+            <span class="brands-stat__label">eventos por mes</span>
+          </div>
+          <div>
+            <span class="brands-stat__number">8</span>
+            <span class="brands-stat__label">ciudades activas</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- === VALUE PROPS === -->
+    <section class="brands-value">
+      <div class="container">
+        <div class="brands-value__heading">
+          <h2 class="brands-value__title">Por qué FIERRO</h2>
+          <p class="brands-value__subtitle">
+            No es publicidad. Es estar donde tu audiencia ya está.
+          </p>
+        </div>
+
+        <div class="brands-value__grid">
+
+          <article class="brands-value-card">
+            <div class="brands-value-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 4L4 12v16l16 8 16-8V12L20 4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M4 12l16 8m0 0l16-8m-16 8v16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="brands-value-card__title">Presencia en eventos</h3>
+            <p class="brands-value-card__text">
+              Tu marca visible en cada evento relevante de tu categoría.
+              Riders que se mueven, que van a los eventos, que compran equipamiento.
+            </p>
+          </article>
+
+          <article class="brands-value-card">
+            <div class="brands-value-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="20" cy="16" r="7" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M6 36c0-7.732 6.268-14 14-14s14 6.268 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="brands-value-card__title">Audiencia calificada</h3>
+            <p class="brands-value-card__text">
+              Personas que ya compraron una moto. No necesitás convencerlos
+              del estilo de vida — solo mostrarles que tenés lo que necesitan.
+            </p>
+          </article>
+
+          <article class="brands-value-card">
+            <div class="brands-value-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 4c-8.837 0-16 7.163-16 16s7.163 16 16 16 16-7.163 16-16S28.837 4 20 4z" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M20 4C16 10 14 14 14 20s2 10 6 16M20 4c4 6 6 10 6 16s-2 10-6 16M4 20h32" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="brands-value-card__title">Comunidad real</h3>
+            <p class="brands-value-card__text">
+              No es publicidad. Es ser parte de algo que la gente ama.
+              Las marcas en FIERRO son parte del ecosistema, no interrupciones.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- === PACKAGES === -->
+    <section class="brands-packages">
+      <div class="container">
+        <div class="brands-packages__heading">
+          <h2 class="brands-packages__title">Elegí tu presencia</h2>
+          <p class="brands-packages__subtitle">
+            Sin contratos anuales. Sin compromisos a largo plazo.
+          </p>
+        </div>
+
+        <div class="packages-grid">
+
+          <div class="package-card">
+            <span class="package-card__tier">Entrada</span>
+            <p class="package-card__name">STARTER</p>
+            <ul class="package-card__features">
+              <li class="package-card__feature">
+                <svg class="package-card__feature-icon" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M4.5 7l2 2 3-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Badge verificado en el listado
+              </li>
+              <li class="package-card__feature">
+                <svg class="package-card__feature-icon" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M4.5 7l2 2 3-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Perfil de marca con descripción y redes
+              </li>
+              <li class="package-card__feature">
+                <svg class="package-card__feature-icon" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M4.5 7l2 2 3-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                1 evento destacado por mes
+              </li>
+            </ul>
+            <div class="package-card__cta">
+              <button class="btn btn--outline js-scroll-contact">Me interesa</button>
+            </div>
+          </div>
+
+          <div class="package-card package-card--featured">
+            <span class="package-card__tier">Más popular</span>
+            <p class="package-card__name">PRO</p>
+            <ul class="package-card__features">
+              <li class="package-card__feature">
+                <svg class="package-card__feature-icon" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M4.5 7l2 2 3-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Todo lo de STARTER
+              </li>
+              <li class="package-card__feature">
+                <svg class="package-card__feature-icon" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M4.5 7l2 2 3-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Banner en listado de eventos
+              </li>
+              <li class="package-card__feature">
+                <svg class="package-card__feature-icon" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M4.5 7l2 2 3-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Analytics de tu audiencia
+              </li>
+              <li class="package-card__feature">
+                <svg class="package-card__feature-icon" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M4.5 7l2 2 3-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                3 eventos destacados por mes
+              </li>
+            </ul>
+            <div class="package-card__cta">
+              <button class="btn btn--primary js-scroll-contact">Me interesa</button>
+            </div>
+          </div>
+
+          <div class="package-card">
+            <span class="package-card__tier">Máxima presencia</span>
+            <p class="package-card__name">PARTNER</p>
+            <ul class="package-card__features">
+              <li class="package-card__feature">
+                <svg class="package-card__feature-icon" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M4.5 7l2 2 3-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Todo lo de PRO
+              </li>
+              <li class="package-card__feature">
+                <svg class="package-card__feature-icon" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M4.5 7l2 2 3-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Eventos co-organizados con FIERRO
+              </li>
+              <li class="package-card__feature">
+                <svg class="package-card__feature-icon" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M4.5 7l2 2 3-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Presencia en newsletter mensual
+              </li>
+              <li class="package-card__feature">
+                <svg class="package-card__feature-icon" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M4.5 7l2 2 3-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Cuenta con manager dedicado
+              </li>
+            </ul>
+            <div class="package-card__cta">
+              <button class="btn btn--outline js-scroll-contact">Me interesa</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- === CONTACT FORM === -->
+    <section class="brands-contact" id="contact">
+      <div class="container">
+        <div class="brands-contact__layout">
+
+          <div class="brands-contact__info">
+            <h2 class="brands-contact__title">HABLEMOS.</h2>
+            <p class="brands-contact__text">
+              Contanos sobre tu marca y te armamos una propuesta a medida.
+              Sin presiones, sin paquetes cerrados que no te sirven.
+            </p>
+            <div class="brands-contact__detail">
+              <svg class="brands-contact__detail-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M8 5v3l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+              Respondemos en menos de 48 horas
+            </div>
+            <div class="brands-contact__detail">
+              <svg class="brands-contact__detail-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M13 3H3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1z" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M2 4l6 5 6-5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+              contacto@fierro.com.ar
+            </div>
+          </div>
+
+          <form id="brands-form" class="brands-form" novalidate>
+            <div class="brands-form-group">
+              <label class="brands-form-label" for="contact-name">Nombre completo</label>
+              <input class="brands-form-input" type="text" id="contact-name" name="contact-name" placeholder="Lucía Fernández" required autocomplete="off">
+            </div>
+            <div class="brands-form-group">
+              <label class="brands-form-label" for="contact-company">Empresa / Marca</label>
+              <input class="brands-form-input" type="text" id="contact-company" name="contact-company" placeholder="Royal Enfield Argentina" required autocomplete="off">
+            </div>
+            <div class="brands-form-group">
+              <label class="brands-form-label" for="contact-email">Email de contacto</label>
+              <input class="brands-form-input" type="email" id="contact-email" name="contact-email" placeholder="lucia@marca.com" required autocomplete="off">
+            </div>
+            <div class="brands-form-group">
+              <label class="brands-form-label" for="contact-package">¿Qué paquete te interesa?</label>
+              <select class="brands-form-select" id="contact-package" name="contact-package" aria-label="Paquete de interés">
+                <option value="">Todavía no lo sé</option>
+                <option value="starter">STARTER</option>
+                <option value="pro">PRO</option>
+                <option value="partner">PARTNER</option>
+              </select>
+            </div>
+            <div class="brands-form-group">
+              <label class="brands-form-label" for="contact-message">Mensaje (opcional)</label>
+              <textarea class="brands-form-textarea" id="contact-message" name="contact-message" placeholder="Contanos sobre tu marca, qué audiencia buscás, en qué eventos están interesados..."></textarea>
+            </div>
+            <div class="brands-form-submit">
+              <button type="submit" class="btn btn--primary btn--lg">Enviar mensaje</button>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- === SUCCESS MODAL === -->
+  <div class="modal" id="brands-success-modal" role="dialog" aria-modal="true" aria-labelledby="brands-success-title">
+    <div class="modal__overlay" id="brands-success-overlay"></div>
+    <div class="modal__panel">
+      <div class="modal__body" style="text-align:center;">
+        <div class="success-modal__icon" style="margin:0 auto var(--space-md);">
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M9 14l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2 class="success-modal__title" id="brands-success-title">¡Gracias!</h2>
+        <p class="success-modal__text">
+          Recibimos tu mensaje. Te contactamos en menos de 48 horas
+          para armar una propuesta a medida para tu marca.
+        </p>
+        <div class="modal__footer" style="margin-top:var(--space-xl);">
+          <button type="button" class="btn btn--outline" id="brands-success-close" style="width:100%;justify-content:center;">
+            Cerrar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- === FOOTER === -->
+  <footer class="footer">
+    <div class="footer__grid">
+
+      <div class="footer__brand">
+        <a href="index.html" class="footer__logo">FIERRO</a>
+        <p class="footer__tagline">
+          Todos los caminos.<br>Un solo lugar.
+        </p>
+        <nav class="footer__social" aria-label="Redes sociales">
+          <a href="#" class="footer__social-link" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+          <a href="#" class="footer__social-link" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+          </a>
+          <a href="#" class="footer__social-link" aria-label="Twitter/X">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+        </nav>
+      </div>
+
+      <div>
+        <p class="footer__col-title">Plataforma</p>
+        <ul class="footer__nav-links">
+          <li><a href="events.html" class="footer__nav-link">Eventos</a></li>
+          <li><a href="create-event.html" class="footer__nav-link">Crear evento</a></li>
+          <li><a href="brands.html" class="footer__nav-link">Para Marcas</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer__col-title">Legal</p>
+        <ul class="footer__nav-links">
+          <li><a href="#" class="footer__nav-link">Términos de uso</a></li>
+          <li><a href="#" class="footer__nav-link">Privacidad</a></li>
+          <li><a href="#" class="footer__nav-link">Contacto</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer__bottom">
+      &copy; 2025 FIERRO. Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/brands.js" defer></script>
+  <script src="js/auth.js" defer></script>
+
+  <!-- AUTH MODAL -->
+  <div class="auth-modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" hidden>
+    <div class="auth-modal__overlay" id="auth-overlay"></div>
+    <div class="auth-modal__panel">
+
+      <button class="auth-modal__close" id="auth-close" aria-label="Cerrar sesión">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M15 5L5 15M5 5l10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div class="auth-modal__logo" aria-hidden="true">FIERRO</div>
+      <h2 class="auth-modal__title" id="auth-modal-title">Tu plataforma motoquera</h2>
+
+      <div class="auth-tabs" role="tablist" aria-label="Modo de acceso">
+        <button class="auth-tab auth-tab--active" role="tab" data-tab="login" aria-selected="true" id="tab-login">INGRESAR</button>
+        <button class="auth-tab" role="tab" data-tab="register" aria-selected="false" id="tab-register">REGISTRARSE</button>
+      </div>
+
+      <!-- Panel: Login -->
+      <div class="auth-panel" id="auth-panel-login" role="tabpanel" aria-labelledby="tab-login">
+        <form class="auth-form" id="form-login" novalidate>
+          <div class="auth-field">
+            <label class="auth-label" for="login-email">Email</label>
+            <input class="auth-input" type="email" id="login-email" name="email" autocomplete="email" required aria-required="true" placeholder="tu@email.com">
+          </div>
+          <div class="auth-field">
+            <label class="auth-label" for="login-password">Contraseña</label>
+            <input class="auth-input" type="password" id="login-password" name="password" autocomplete="current-password" required aria-required="true" placeholder="Tu contraseña">
+            <a href="#" class="auth-forgot">¿Olvidaste tu contraseña?</a>
+          </div>
+          <button type="submit" class="btn btn--primary auth-submit">INGRESAR</button>
+        </form>
+        <div class="auth-divider"><span>o</span></div>
+        <button class="auth-google" type="button">
+          <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z" fill="#4285F4"/>
+            <path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.909-2.259c-.806.54-1.837.86-3.047.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z" fill="#34A853"/>
+            <path d="M3.964 10.71c-.18-.54-.282-1.117-.282-1.71s.102-1.17.282-1.71V4.958H.957C.347 6.173 0 7.548 0 9s.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/>
+            <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z" fill="#EA4335"/>
+          </svg>
+          Continuar con Google
+        </button>
+      </div>
+
+      <!-- Panel: Registro -->
+      <div class="auth-panel" id="auth-panel-register" role="tabpanel" aria-labelledby="tab-register" hidden>
+        <form class="auth-form" id="form-register" novalidate>
+          <div class="auth-field">
+            <label class="auth-label" for="reg-nombre">Nombre completo</label>
+            <input class="auth-input" type="text" id="reg-nombre" name="nombre" autocomplete="name" required aria-required="true" placeholder="Martín Rodríguez">
+          </div>
+          <div class="auth-field">
+            <label class="auth-label" for="reg-email">Email</label>
+            <input class="auth-input" type="email" id="reg-email" name="email" autocomplete="email" required aria-required="true" placeholder="tu@email.com">
+          </div>
+          <div class="auth-field">
+            <label class="auth-label" for="reg-password">Contraseña</label>
+            <input class="auth-input" type="password" id="reg-password" name="password" autocomplete="new-password" required aria-required="true" placeholder="Mínimo 8 caracteres">
+            <span class="auth-hint">Al menos 8 caracteres</span>
+          </div>
+          <fieldset class="auth-field auth-tipo-fieldset">
+            <legend class="auth-label">Soy...</legend>
+            <div class="auth-tipo-grid">
+              <label class="auth-tipo-card">
+                <input type="radio" name="tipo" value="rider" checked>
+                <span class="auth-tipo-card__inner">
+                  <span class="auth-tipo-card__title">Rider</span>
+                  <span class="auth-tipo-card__desc">Quiero inscribirme a eventos y llevar el registro de mis rutas</span>
+                </span>
+              </label>
+              <label class="auth-tipo-card">
+                <input type="radio" name="tipo" value="organizer">
+                <span class="auth-tipo-card__inner">
+                  <span class="auth-tipo-card__title">Organizador / Club</span>
+                  <span class="auth-tipo-card__desc">Quiero crear y gestionar eventos para la comunidad</span>
+                </span>
+              </label>
+              <label class="auth-tipo-card">
+                <input type="radio" name="tipo" value="brand">
+                <span class="auth-tipo-card__inner">
+                  <span class="auth-tipo-card__title">Marca</span>
+                  <span class="auth-tipo-card__desc">Quiero llegar a riders y patrocinar eventos</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+          <button type="submit" class="btn btn--primary auth-submit">CREAR CUENTA</button>
+        </form>
+        <div class="auth-divider"><span>o</span></div>
+        <button class="auth-google" type="button">
+          <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z" fill="#4285F4"/>
+            <path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.909-2.259c-.806.54-1.837.86-3.047.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z" fill="#34A853"/>
+            <path d="M3.964 10.71c-.18-.54-.282-1.117-.282-1.71s.102-1.17.282-1.71V4.958H.957C.347 6.173 0 7.548 0 9s.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/>
+            <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z" fill="#EA4335"/>
+          </svg>
+          Registrarse con Google
+        </button>
+      </div>
+
+      <!-- Panel: Éxito -->
+      <div class="auth-panel auth-panel--success" id="auth-panel-success" hidden>
+        <div class="auth-success__check" aria-hidden="true">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2"/>
+            <path d="M14 24l7 7 13-14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="auth-success__title">Cuenta creada</h3>
+        <p class="auth-success__text">Siguiente paso: completá tu perfil para que otros riders te conozcan.</p>
+        <a href="onboarding.html" class="btn btn--primary auth-submit">COMPLETAR MI PERFIL</a>
+        <button type="button" class="auth-skip" id="auth-skip">Hacerlo después</button>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

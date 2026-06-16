@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FIERRO — La plataforma de eventos motoqueros de Argentina y Latinoamérica. Rides grupales, concentraciones, expos y travesías en un solo lugar.">
+  <title>FIERRO — Eventos Motoqueros</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Saltar al contenido</a>
+
+  <!-- === NAV === -->
+  <nav class="nav">
+    <div class="nav__container">
+      <a href="index.html" class="nav__logo">FIERRO</a>
+
+      <button class="nav__hamburger" aria-label="Abrir menú" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav__links">
+        <a href="events.html" class="nav__link">Eventos</a>
+        <a href="create-event.html" class="nav__link">Crear evento</a>
+        <a href="brands.html" class="nav__link">Para Marcas</a>
+        <button class="btn btn--outline btn--sm" id="btn-ingresar">Ingresar</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+
+    <!-- === HERO === -->
+    <section class="hero">
+      <div class="hero__video-wrap" aria-hidden="true">
+        <video
+          class="hero__video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=1600&q=80"
+        >
+          <source src="https://videos.pexels.com/video-files/28372933/12369325_3364_1440_30fps.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero__video-overlay" aria-hidden="true"></div>
+
+      <div class="hero__content container">
+        <p class="hero__eyebrow">Plataforma de eventos motoqueros</p>
+        <h1 class="hero__title">TODOS LOS<br>CAMINOS.<br>UN SOLO LUGAR.</h1>
+        <p class="hero__subtitle">
+          Descubrí rides grupales, concentraciones, expos y travesías
+          en Argentina y Latinoamérica. Sin grupos de WhatsApp.
+          Sin webs dispersas.
+        </p>
+        <div class="hero__actions">
+          <a href="events.html" class="btn btn--primary btn--lg">Ver Eventos</a>
+          <a href="#como-funciona" class="btn btn--outline btn--lg">Cómo funciona</a>
+        </div>
+      </div>
+
+      <div class="hero__scroll-hint" aria-hidden="true">
+        <div class="hero__scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- === STATS BAR === -->
+    <div class="stats-bar">
+      <div class="container">
+        <div class="stats-bar__inner">
+          <div class="stat">
+            <span class="stat__number">12+</span>
+            <span class="stat__label">Eventos este mes</span>
+          </div>
+          <div class="stat">
+            <span class="stat__number">5</span>
+            <span class="stat__label">Provincias</span>
+          </div>
+          <div class="stat">
+            <span class="stat__number">3K+</span>
+            <span class="stat__label">Riders activos</span>
+          </div>
+          <div class="stat">
+            <span class="stat__number">40+</span>
+            <span class="stat__label">Organizadores</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- === VALUE PROPS === -->
+    <section class="value-props" id="como-funciona">
+      <div class="container">
+        <div class="value-props__heading">
+          <h2 class="value-props__title">Tu comunidad. Tu ruta.</h2>
+          <p class="value-props__subtitle">
+            Todo lo que necesitás para estar en el lugar correcto en el momento correcto.
+          </p>
+        </div>
+
+        <div class="value-props__grid">
+
+          <article class="value-card" id="comunidad">
+            <div class="value-card__icon">
+              <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="22" cy="22" r="19" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M22 10C22 10 14 16 14 23a8 8 0 0 0 16 0c0-7-8-13-8-13Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <line x1="22" y1="10" x2="22" y2="31" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="14" y1="23" x2="30" y2="23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="value-card__title">Descubrí Eventos</h3>
+            <p class="value-card__text">
+              Rides grupales, encuentros de clásicos, expos y travesías de varios días.
+              Filtrá por zona, tipo de moto y fecha. Todo actualizado en tiempo real.
+            </p>
+          </article>
+
+          <article class="value-card">
+            <div class="value-card__icon">
+              <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="16" cy="16" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="28" cy="16" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M6 34c0-5.523 4.477-10 10-10s10 4.477 10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M28 24c5.523 0 10 4.477 10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="value-card__title">Sumate a la Comunidad</h3>
+            <p class="value-card__text">
+              Conectá con otros riders de tu zona, encontrá compañeros de ruta
+              y formá parte del movimiento motoquero más grande de Latinoamérica.
+            </p>
+          </article>
+
+          <article class="value-card" id="marcas">
+            <div class="value-card__icon">
+              <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="6" y="12" width="32" height="22" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M14 12V9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M22 20v6M19 23h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="value-card__title">Para Marcas</h3>
+            <p class="value-card__text">
+              Llegá directo a una audiencia de compradores calificados. Riders que ya
+              eligieron una moto antes que un auto. Presencia en eventos, banners
+              y contenido patrocinado.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- === PREVIEW EVENTS === -->
+    <section class="preview-events">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Próximos Eventos</h2>
+          <a href="events.html" class="btn btn--outline">Ver todos</a>
+        </div>
+
+        <div class="events-grid" id="preview-grid">
+          <!-- Poblado por main.js usando events-data.js -->
+        </div>
+
+        <div class="cta-band">
+          <h2 class="cta-band__title">¿Tenés un evento para publicar?</h2>
+          <p class="cta-band__text">
+            Organizadores y marcas pueden publicar sus eventos en FIERRO y llegar
+            a miles de riders en toda Argentina.
+          </p>
+          <div class="cta-band__actions">
+            <a href="create-event.html" class="btn btn--primary btn--lg">Publicar Evento</a>
+            <a href="events.html" class="btn btn--outline btn--lg">Explorar Eventos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- === FOOTER === -->
+  <footer class="footer">
+    <div class="footer__grid">
+
+      <div class="footer__brand">
+        <a href="index.html" class="footer__logo">FIERRO</a>
+        <p class="footer__tagline">
+          Todos los caminos.<br>Un solo lugar.
+        </p>
+        <nav class="footer__social" aria-label="Redes sociales">
+          <a href="#" class="footer__social-link" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+          <a href="#" class="footer__social-link" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+          </a>
+          <a href="#" class="footer__social-link" aria-label="Twitter/X">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+        </nav>
+      </div>
+
+      <div>
+        <p class="footer__col-title">Plataforma</p>
+        <ul class="footer__nav-links">
+          <li><a href="events.html" class="footer__nav-link">Eventos</a></li>
+          <li><a href="create-event.html" class="footer__nav-link">Crear evento</a></li>
+          <li><a href="brands.html" class="footer__nav-link">Para Marcas</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer__col-title">Legal</p>
+        <ul class="footer__nav-links">
+          <li><a href="#" class="footer__nav-link">Términos de uso</a></li>
+          <li><a href="#" class="footer__nav-link">Privacidad</a></li>
+          <li><a href="#" class="footer__nav-link">Contacto</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer__bottom">
+      &copy; 2025 FIERRO. Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <script src="js/events-data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/auth.js" defer></script>
+
+  <!-- AUTH MODAL -->
+  <div class="auth-modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" hidden>
+    <div class="auth-modal__overlay" id="auth-overlay"></div>
+    <div class="auth-modal__panel">
+
+      <button class="auth-modal__close" id="auth-close" aria-label="Cerrar sesión">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M15 5L5 15M5 5l10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div class="auth-modal__logo" aria-hidden="true">FIERRO</div>
+      <h2 class="auth-modal__title" id="auth-modal-title">Tu plataforma motoquera</h2>
+
+      <div class="auth-tabs" role="tablist" aria-label="Modo de acceso">
+        <button class="auth-tab auth-tab--active" role="tab" data-tab="login" aria-selected="true" id="tab-login">INGRESAR</button>
+        <button class="auth-tab" role="tab" data-tab="register" aria-selected="false" id="tab-register">REGISTRARSE</button>
+      </div>
+
+      <!-- Panel: Login -->
+      <div class="auth-panel" id="auth-panel-login" role="tabpanel" aria-labelledby="tab-login">
+        <form class="auth-form" id="form-login" novalidate>
+          <div class="auth-field">
+            <label class="auth-label" for="login-email">Email</label>
+            <input class="auth-input" type="email" id="login-email" name="email" autocomplete="email" required aria-required="true" placeholder="tu@email.com">
+          </div>
+          <div class="auth-field">
+            <label class="auth-label" for="login-password">Contraseña</label>
+            <input class="auth-input" type="password" id="login-password" name="password" autocomplete="current-password" required aria-required="true" placeholder="Tu contraseña">
+            <a href="#" class="auth-forgot">¿Olvidaste tu contraseña?</a>
+          </div>
+          <button type="submit" class="btn btn--primary auth-submit">INGRESAR</button>
+        </form>
+        <div class="auth-divider"><span>o</span></div>
+        <button class="auth-google" type="button">
+          <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z" fill="#4285F4"/>
+            <path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.909-2.259c-.806.54-1.837.86-3.047.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z" fill="#34A853"/>
+            <path d="M3.964 10.71c-.18-.54-.282-1.117-.282-1.71s.102-1.17.282-1.71V4.958H.957C.347 6.173 0 7.548 0 9s.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/>
+            <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z" fill="#EA4335"/>
+          </svg>
+          Continuar con Google
+        </button>
+      </div>
+
+      <!-- Panel: Registro -->
+      <div class="auth-panel" id="auth-panel-register" role="tabpanel" aria-labelledby="tab-register" hidden>
+        <form class="auth-form" id="form-register" novalidate>
+          <div class="auth-field">
+            <label class="auth-label" for="reg-nombre">Nombre completo</label>
+            <input class="auth-input" type="text" id="reg-nombre" name="nombre" autocomplete="name" required aria-required="true" placeholder="Martín Rodríguez">
+          </div>
+          <div class="auth-field">
+            <label class="auth-label" for="reg-email">Email</label>
+            <input class="auth-input" type="email" id="reg-email" name="email" autocomplete="email" required aria-required="true" placeholder="tu@email.com">
+          </div>
+          <div class="auth-field">
+            <label class="auth-label" for="reg-password">Contraseña</label>
+            <input class="auth-input" type="password" id="reg-password" name="password" autocomplete="new-password" required aria-required="true" placeholder="Mínimo 8 caracteres">
+            <span class="auth-hint">Al menos 8 caracteres</span>
+          </div>
+          <fieldset class="auth-field auth-tipo-fieldset">
+            <legend class="auth-label">Soy...</legend>
+            <div class="auth-tipo-grid">
+              <label class="auth-tipo-card">
+                <input type="radio" name="tipo" value="rider" checked>
+                <span class="auth-tipo-card__inner">
+                  <span class="auth-tipo-card__title">Rider</span>
+                  <span class="auth-tipo-card__desc">Quiero inscribirme a eventos y llevar el registro de mis rutas</span>
+                </span>
+              </label>
+              <label class="auth-tipo-card">
+                <input type="radio" name="tipo" value="organizer">
+                <span class="auth-tipo-card__inner">
+                  <span class="auth-tipo-card__title">Organizador / Club</span>
+                  <span class="auth-tipo-card__desc">Quiero crear y gestionar eventos para la comunidad</span>
+                </span>
+              </label>
+              <label class="auth-tipo-card">
+                <input type="radio" name="tipo" value="brand">
+                <span class="auth-tipo-card__inner">
+                  <span class="auth-tipo-card__title">Marca</span>
+                  <span class="auth-tipo-card__desc">Quiero llegar a riders y patrocinar eventos</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+          <button type="submit" class="btn btn--primary auth-submit">CREAR CUENTA</button>
+        </form>
+        <div class="auth-divider"><span>o</span></div>
+        <button class="auth-google" type="button">
+          <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z" fill="#4285F4"/>
+            <path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.909-2.259c-.806.54-1.837.86-3.047.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z" fill="#34A853"/>
+            <path d="M3.964 10.71c-.18-.54-.282-1.117-.282-1.71s.102-1.17.282-1.71V4.958H.957C.347 6.173 0 7.548 0 9s.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/>
+            <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z" fill="#EA4335"/>
+          </svg>
+          Registrarse con Google
+        </button>
+      </div>
+
+      <!-- Panel: Éxito -->
+      <div class="auth-panel auth-panel--success" id="auth-panel-success" hidden>
+        <div class="auth-success__check" aria-hidden="true">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2"/>
+            <path d="M14 24l7 7 13-14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="auth-success__title">Cuenta creada</h3>
+        <p class="auth-success__text">Siguiente paso: completá tu perfil para que otros riders te conozcan.</p>
+        <a href="onboarding.html" class="btn btn--primary auth-submit">COMPLETAR MI PERFIL</a>
+        <button type="button" class="auth-skip" id="auth-skip">Hacerlo después</button>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

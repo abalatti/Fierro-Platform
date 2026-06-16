@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Completá tu perfil en FIERRO — La plataforma de eventos motoqueros de Argentina.">
+  <title>Crear perfil — FIERRO</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/onboarding.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Saltar al contenido</a>
+
+  <!-- === NAV === -->
+  <nav class="nav">
+    <div class="nav__container">
+      <a href="index.html" class="nav__logo">FIERRO</a>
+
+      <button class="nav__hamburger" aria-label="Abrir menú" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav__links">
+        <a href="events.html" class="nav__link">Eventos</a>
+        <a href="create-event.html" class="nav__link">Crear evento</a>
+        <a href="brands.html" class="nav__link">Para Marcas</a>
+        <button class="btn btn--outline btn--sm" id="btn-ingresar">Ingresar</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <div class="onboarding">
+      <div class="container">
+
+        <!-- Step indicator -->
+        <div class="onboarding-step-indicator" aria-label="Paso 1 de 2">
+          <div class="onboarding-step-indicator__dot onboarding-step-indicator__dot--active" id="step-dot-1"></div>
+          <div class="onboarding-step-indicator__dot" id="step-dot-2"></div>
+          <span id="step-label">Paso 1 de 2</span>
+        </div>
+
+        <!-- === PASO 1: Selector de tipo === -->
+        <div id="step-1">
+          <div class="onboarding-header">
+            <span class="onboarding-header__eyebrow">Bienvenido a FIERRO</span>
+            <h1 class="onboarding-header__title">¿Como entras a FIERRO?</h1>
+            <p class="onboarding-header__subtitle">
+              Elegi el tipo de cuenta que mejor te representa.
+              Esto define lo que podés hacer en la plataforma.
+            </p>
+          </div>
+
+          <div class="tipo-grid" role="group" aria-label="Tipo de cuenta">
+
+            <button class="tipo-card" data-tipo="rider" type="button" aria-pressed="false">
+              <span class="tipo-card__title">RIDER</span>
+              <ul class="tipo-card__benefits" aria-label="Beneficios del rider">
+                <li class="tipo-card__benefit">Inscribite a eventos</li>
+                <li class="tipo-card__benefit">Llevá el registro de tus motos</li>
+                <li class="tipo-card__benefit">Mostrá tu historial de rides</li>
+                <li class="tipo-card__benefit">Conectá con otros riders</li>
+              </ul>
+            </button>
+
+            <button class="tipo-card" data-tipo="organizer" type="button" aria-pressed="false">
+              <span class="tipo-card__title">ORGANIZADOR / CLUB</span>
+              <ul class="tipo-card__benefits" aria-label="Beneficios del organizador">
+                <li class="tipo-card__benefit">Creá y publicá eventos</li>
+                <li class="tipo-card__benefit">Gestioná la lista de inscriptos</li>
+                <li class="tipo-card__benefit">Moderá las fotos post-evento</li>
+                <li class="tipo-card__benefit">Panel de tu organización</li>
+              </ul>
+              <span class="tipo-card__note">Verificacion gratuita para clubes</span>
+            </button>
+
+            <button class="tipo-card" data-tipo="brand" type="button" aria-pressed="false">
+              <span class="tipo-card__title">MARCA</span>
+              <ul class="tipo-card__benefits" aria-label="Beneficios de la marca">
+                <li class="tipo-card__benefit">Llegá a riders calificados</li>
+                <li class="tipo-card__benefit">Patrocinás eventos</li>
+                <li class="tipo-card__benefit">Analytics de alcance</li>
+                <li class="tipo-card__benefit">Panel de marca verificada</li>
+              </ul>
+              <span class="tipo-card__note">Requiere plan activo</span>
+            </button>
+
+          </div>
+        </div>
+
+        <!-- === PASO 2: Formulario RIDER === -->
+        <div class="onboarding-form-wrap" id="form-rider">
+          <div class="onboarding-header">
+            <span class="onboarding-header__eyebrow">Tu perfil</span>
+            <h2 class="onboarding-form__title">Completa tu perfil de rider</h2>
+          </div>
+
+          <form class="onboarding-form" novalidate>
+
+            <div class="onboarding-file-wrap">
+              <div class="onboarding-file-trigger" id="rider-foto-trigger" role="button" tabindex="0" aria-label="Subir foto de perfil">
+                <input type="file" id="rider-foto" name="foto" accept="image/*" aria-label="Foto de perfil">
+                <svg class="onboarding-file-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="1.5"/>
+                  <circle cx="16" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M6 26c0-4.418 4.477-8 10-8s10 3.582 10 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <div class="onboarding-file-text">
+                  <span class="onboarding-file-label">Subir foto de perfil</span>
+                  <span class="onboarding-file-hint">JPG o PNG, max 5MB (opcional)</span>
+                </div>
+              </div>
+              <img class="onboarding-file-preview" id="rider-foto-preview" src="" alt="Vista previa de tu foto de perfil">
+            </div>
+
+            <div class="onboarding-field">
+              <label class="onboarding-label" for="rider-apodo">Apodo o nickname</label>
+              <input class="onboarding-input" type="text" id="rider-apodo" name="apodo" placeholder="El Fierrero" autocomplete="off">
+            </div>
+
+            <div class="onboarding-field-row">
+              <div class="onboarding-field">
+                <label class="onboarding-label" for="rider-ciudad">Ciudad</label>
+                <input class="onboarding-input" type="text" id="rider-ciudad" name="ciudad" placeholder="Buenos Aires" autocomplete="off">
+              </div>
+              <div class="onboarding-field">
+                <label class="onboarding-label" for="rider-provincia">Provincia</label>
+                <select class="onboarding-select" id="rider-provincia" name="provincia" aria-label="Provincia">
+                  <option value="">Seleccioná tu provincia</option>
+                  <option value="Buenos Aires">Buenos Aires</option>
+                  <option value="CABA">Ciudad Autónoma de Buenos Aires</option>
+                  <option value="Catamarca">Catamarca</option>
+                  <option value="Chaco">Chaco</option>
+                  <option value="Chubut">Chubut</option>
+                  <option value="Córdoba">Córdoba</option>
+                  <option value="Corrientes">Corrientes</option>
+                  <option value="Entre Ríos">Entre Ríos</option>
+                  <option value="Formosa">Formosa</option>
+                  <option value="Jujuy">Jujuy</option>
+                  <option value="La Pampa">La Pampa</option>
+                  <option value="La Rioja">La Rioja</option>
+                  <option value="Mendoza">Mendoza</option>
+                  <option value="Misiones">Misiones</option>
+                  <option value="Neuquén">Neuquén</option>
+                  <option value="Río Negro">Río Negro</option>
+                  <option value="Salta">Salta</option>
+                  <option value="San Juan">San Juan</option>
+                  <option value="San Luis">San Luis</option>
+                  <option value="Santa Cruz">Santa Cruz</option>
+                  <option value="Santa Fe">Santa Fe</option>
+                  <option value="Santiago del Estero">Santiago del Estero</option>
+                  <option value="Tierra del Fuego">Tierra del Fuego</option>
+                  <option value="Tucumán">Tucumán</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="onboarding-field">
+              <label class="onboarding-label" for="rider-bio">Bio corta</label>
+              <textarea class="onboarding-textarea" id="rider-bio" name="bio" placeholder="Motoquero desde los 18. Café racer de corazón, adventure de necesidad."></textarea>
+            </div>
+
+            <div class="onboarding-section-divider">
+              <span class="onboarding-section-label">Tu primera moto</span>
+            </div>
+
+            <div class="onboarding-field-row">
+              <div class="onboarding-field">
+                <label class="onboarding-label" for="moto-marca">Marca</label>
+                <input class="onboarding-input" type="text" id="moto-marca" name="moto-marca" placeholder="Royal Enfield" autocomplete="off">
+              </div>
+              <div class="onboarding-field">
+                <label class="onboarding-label" for="moto-modelo">Modelo</label>
+                <input class="onboarding-input" type="text" id="moto-modelo" name="moto-modelo" placeholder="Continental GT 650" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="onboarding-field-row">
+              <div class="onboarding-field">
+                <label class="onboarding-label" for="moto-anio">Año</label>
+                <input class="onboarding-input" type="number" id="moto-anio" name="moto-anio" min="1950" max="2026" placeholder="2022">
+              </div>
+              <div class="onboarding-field">
+                <label class="onboarding-label" for="moto-tipo">Tipo</label>
+                <select class="onboarding-select" id="moto-tipo" name="moto-tipo" aria-label="Tipo de moto">
+                  <option value="">Tipo de moto</option>
+                  <option value="naked">Naked</option>
+                  <option value="adventure">Adventure</option>
+                  <option value="cafe-racer">Café Racer</option>
+                  <option value="custom">Custom</option>
+                  <option value="scooter">Scooter</option>
+                  <option value="sport">Sport</option>
+                  <option value="touring">Touring</option>
+                  <option value="off-road">Off-road</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="onboarding-field">
+              <label class="onboarding-label" for="moto-cilindrada">Cilindrada (cc, opcional)</label>
+              <input class="onboarding-input" type="number" id="moto-cilindrada" name="moto-cilindrada" placeholder="650" min="0">
+            </div>
+
+            <div class="onboarding-section-divider">
+              <span class="onboarding-section-label">Tu experiencia</span>
+            </div>
+
+            <div class="onboarding-field">
+              <fieldset style="border:none;padding:0;margin:0;">
+                <legend class="onboarding-label">Estilos de riding</legend>
+                <div class="onboarding-checkboxes" style="margin-top:var(--space-xs);">
+                  <div class="onboarding-checkbox-option">
+                    <input type="checkbox" id="estilo-ruta" name="estilos" value="ruta">
+                    <label for="estilo-ruta">Ruta larga</label>
+                  </div>
+                  <div class="onboarding-checkbox-option">
+                    <input type="checkbox" id="estilo-aventura" name="estilos" value="aventura">
+                    <label for="estilo-aventura">Aventura y off-road</label>
+                  </div>
+                  <div class="onboarding-checkbox-option">
+                    <input type="checkbox" id="estilo-ciudad" name="estilos" value="ciudad">
+                    <label for="estilo-ciudad">Ciudad</label>
+                  </div>
+                  <div class="onboarding-checkbox-option">
+                    <input type="checkbox" id="estilo-cafe" name="estilos" value="cafe-racer">
+                    <label for="estilo-cafe">Café Racer</label>
+                  </div>
+                  <div class="onboarding-checkbox-option">
+                    <input type="checkbox" id="estilo-custom" name="estilos" value="custom">
+                    <label for="estilo-custom">Custom</label>
+                  </div>
+                  <div class="onboarding-checkbox-option">
+                    <input type="checkbox" id="estilo-pista" name="estilos" value="pista">
+                    <label for="estilo-pista">Pista</label>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="onboarding-field">
+              <label class="onboarding-label" for="rider-km">Km estimados acumulados</label>
+              <select class="onboarding-select" id="rider-km" name="km" aria-label="Kilómetros estimados acumulados">
+                <option value="">Seleccioná un rango</option>
+                <option value="menos-10000">Menos de 10.000</option>
+                <option value="10000-50000">10.000 a 50.000</option>
+                <option value="50000-100000">50.000 a 100.000</option>
+                <option value="mas-100000">Mas de 100.000</option>
+              </select>
+            </div>
+
+            <div class="onboarding-submit-wrap">
+              <button type="submit" class="btn btn--primary">GUARDAR PERFIL</button>
+              <button type="button" class="onboarding-back" id="rider-back">Volver</button>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- === PASO 2: Formulario ORGANIZADOR === -->
+        <div class="onboarding-form-wrap" id="form-organizer">
+          <div class="onboarding-header">
+            <span class="onboarding-header__eyebrow">Tu perfil</span>
+            <h2 class="onboarding-form__title">Completa el perfil de tu organizacion</h2>
+          </div>
+
+          <form class="onboarding-form" novalidate>
+
+            <div class="onboarding-file-wrap">
+              <div class="onboarding-file-trigger" id="org-logo-trigger" role="button" tabindex="0" aria-label="Subir logo o foto">
+                <input type="file" id="org-logo" name="logo" accept="image/*" aria-label="Logo de la organización">
+                <svg class="onboarding-file-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect x="4" y="6" width="24" height="20" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M10 6V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M16 14v5M13.5 16.5h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <div class="onboarding-file-text">
+                  <span class="onboarding-file-label">Subir logo o foto</span>
+                  <span class="onboarding-file-hint">JPG o PNG, max 5MB (opcional)</span>
+                </div>
+              </div>
+              <img class="onboarding-file-preview" id="org-logo-preview" src="" alt="Vista previa del logo">
+            </div>
+
+            <div class="onboarding-field">
+              <label class="onboarding-label" for="org-nombre">Nombre del club u organización</label>
+              <input class="onboarding-input" type="text" id="org-nombre" name="nombre" placeholder="Club Moteros Patagónicos" required autocomplete="off">
+            </div>
+
+            <div class="onboarding-field">
+              <fieldset style="border:none;padding:0;margin:0;">
+                <legend class="onboarding-label">Tipo</legend>
+                <div class="onboarding-radios" style="margin-top:var(--space-xs);">
+                  <div class="onboarding-radio-option">
+                    <input type="radio" id="tipo-org-independiente" name="tipo-org" value="independiente" checked>
+                    <label for="tipo-org-independiente">Independiente</label>
+                  </div>
+                  <div class="onboarding-radio-option">
+                    <input type="radio" id="tipo-org-club" name="tipo-org" value="club">
+                    <label for="tipo-org-club">Club formal</label>
+                  </div>
+                  <div class="onboarding-radio-option">
+                    <input type="radio" id="tipo-org-empresa" name="tipo-org" value="empresa">
+                    <label for="tipo-org-empresa">Empresa</label>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="onboarding-field-row">
+              <div class="onboarding-field">
+                <label class="onboarding-label" for="org-ciudad">Ciudad</label>
+                <input class="onboarding-input" type="text" id="org-ciudad" name="ciudad" placeholder="Córdoba" autocomplete="off">
+              </div>
+              <div class="onboarding-field">
+                <label class="onboarding-label" for="org-provincia">Provincia</label>
+                <select class="onboarding-select" id="org-provincia" name="provincia" aria-label="Provincia">
+                  <option value="">Seleccioná tu provincia</option>
+                  <option value="Buenos Aires">Buenos Aires</option>
+                  <option value="CABA">Ciudad Autónoma de Buenos Aires</option>
+                  <option value="Catamarca">Catamarca</option>
+                  <option value="Chaco">Chaco</option>
+                  <option value="Chubut">Chubut</option>
+                  <option value="Córdoba">Córdoba</option>
+                  <option value="Corrientes">Corrientes</option>
+                  <option value="Entre Ríos">Entre Ríos</option>
+                  <option value="Formosa">Formosa</option>
+                  <option value="Jujuy">Jujuy</option>
+                  <option value="La Pampa">La Pampa</option>
+                  <option value="La Rioja">La Rioja</option>
+                  <option value="Mendoza">Mendoza</option>
+                  <option value="Misiones">Misiones</option>
+                  <option value="Neuquén">Neuquén</option>
+                  <option value="Río Negro">Río Negro</option>
+                  <option value="Salta">Salta</option>
+                  <option value="San Juan">San Juan</option>
+                  <option value="San Luis">San Luis</option>
+                  <option value="Santa Cruz">Santa Cruz</option>
+                  <option value="Santa Fe">Santa Fe</option>
+                  <option value="Santiago del Estero">Santiago del Estero</option>
+                  <option value="Tierra del Fuego">Tierra del Fuego</option>
+                  <option value="Tucumán">Tucumán</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="onboarding-field">
+              <label class="onboarding-label" for="org-descripcion">Descripción del club y tipo de eventos</label>
+              <textarea class="onboarding-textarea" id="org-descripcion" name="descripcion" placeholder="Organizamos rides mensuales de Café Racer y Clásicas por el área metropolitana..."></textarea>
+            </div>
+
+            <div class="onboarding-field">
+              <label class="onboarding-label" for="org-instagram">Instagram (opcional)</label>
+              <input class="onboarding-input" type="url" id="org-instagram" name="instagram" placeholder="https://instagram.com/tuclub" autocomplete="off">
+            </div>
+
+            <div class="onboarding-submit-wrap">
+              <button type="submit" class="btn btn--primary">GUARDAR PERFIL</button>
+              <button type="button" class="onboarding-back" id="organizer-back">Volver</button>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- === PASO 2: Formulario MARCA === -->
+        <div class="onboarding-form-wrap" id="form-brand">
+          <div class="onboarding-header">
+            <span class="onboarding-header__eyebrow">Tu perfil</span>
+            <h2 class="onboarding-form__title">Completa el perfil de tu marca</h2>
+          </div>
+
+          <form class="onboarding-form" novalidate>
+
+            <div class="onboarding-field">
+              <label class="onboarding-label" for="brand-nombre">Nombre de la marca</label>
+              <input class="onboarding-input" type="text" id="brand-nombre" name="nombre" placeholder="Royal Enfield Argentina" required autocomplete="off">
+            </div>
+
+            <div class="onboarding-field">
+              <label class="onboarding-label" for="brand-categoria">Categoría</label>
+              <select class="onboarding-select" id="brand-categoria" name="categoria" aria-label="Categoría de la marca">
+                <option value="">Seleccioná una categoría</option>
+                <option value="fabricante">Fabricante de motos</option>
+                <option value="accesorios">Accesorios</option>
+                <option value="indumentaria">Indumentaria</option>
+                <option value="lubricantes">Lubricantes</option>
+                <option value="seguros">Seguros</option>
+                <option value="otro">Otro</option>
+              </select>
+            </div>
+
+            <div class="onboarding-field">
+              <label class="onboarding-label" for="brand-website">Website (opcional)</label>
+              <input class="onboarding-input" type="url" id="brand-website" name="website" placeholder="https://tumarca.com.ar" autocomplete="off">
+            </div>
+
+            <div class="onboarding-section-divider">
+              <span class="onboarding-section-label">Contacto comercial</span>
+            </div>
+
+            <div class="onboarding-field">
+              <label class="onboarding-label" for="brand-contacto-nombre">Nombre del contacto</label>
+              <input class="onboarding-input" type="text" id="brand-contacto-nombre" name="contacto-nombre" placeholder="Lucia Fernández" required autocomplete="off">
+            </div>
+
+            <div class="onboarding-field">
+              <label class="onboarding-label" for="brand-contacto-email">Email de contacto</label>
+              <input class="onboarding-input" type="email" id="brand-contacto-email" name="contacto-email" placeholder="lucia@marca.com" required autocomplete="email">
+            </div>
+
+            <div class="onboarding-submit-wrap">
+              <button type="submit" class="btn btn--primary">GUARDAR PERFIL</button>
+              <button type="button" class="onboarding-back" id="brand-back">Volver</button>
+            </div>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/auth.js" defer></script>
+
+  <!-- AUTH MODAL -->
+  <div class="auth-modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" hidden>
+    <div class="auth-modal__overlay" id="auth-overlay"></div>
+    <div class="auth-modal__panel">
+
+      <button class="auth-modal__close" id="auth-close" aria-label="Cerrar sesión">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M15 5L5 15M5 5l10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div class="auth-modal__logo" aria-hidden="true">FIERRO</div>
+      <h2 class="auth-modal__title" id="auth-modal-title">Tu plataforma motoquera</h2>
+
+      <div class="auth-tabs" role="tablist" aria-label="Modo de acceso">
+        <button class="auth-tab auth-tab--active" role="tab" data-tab="login" aria-selected="true" id="tab-login">INGRESAR</button>
+        <button class="auth-tab" role="tab" data-tab="register" aria-selected="false" id="tab-register">REGISTRARSE</button>
+      </div>
+
+      <div class="auth-panel" id="auth-panel-login" role="tabpanel" aria-labelledby="tab-login">
+        <form class="auth-form" id="form-login" novalidate>
+          <div class="auth-field">
+            <label class="auth-label" for="login-email">Email</label>
+            <input class="auth-input" type="email" id="login-email" name="email" autocomplete="email" required aria-required="true" placeholder="tu@email.com">
+          </div>
+          <div class="auth-field">
+            <label class="auth-label" for="login-password">Contraseña</label>
+            <input class="auth-input" type="password" id="login-password" name="password" autocomplete="current-password" required aria-required="true" placeholder="Tu contraseña">
+            <a href="#" class="auth-forgot">¿Olvidaste tu contraseña?</a>
+          </div>
+          <button type="submit" class="btn btn--primary auth-submit">INGRESAR</button>
+        </form>
+        <div class="auth-divider"><span>o</span></div>
+        <button class="auth-google" type="button">
+          <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z" fill="#4285F4"/>
+            <path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.909-2.259c-.806.54-1.837.86-3.047.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z" fill="#34A853"/>
+            <path d="M3.964 10.71c-.18-.54-.282-1.117-.282-1.71s.102-1.17.282-1.71V4.958H.957C.347 6.173 0 7.548 0 9s.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/>
+            <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z" fill="#EA4335"/>
+          </svg>
+          Continuar con Google
+        </button>
+      </div>
+
+      <div class="auth-panel" id="auth-panel-register" role="tabpanel" aria-labelledby="tab-register" hidden>
+        <form class="auth-form" id="form-register" novalidate>
+          <div class="auth-field">
+            <label class="auth-label" for="reg-nombre">Nombre completo</label>
+            <input class="auth-input" type="text" id="reg-nombre" name="nombre" autocomplete="name" required aria-required="true" placeholder="Martín Rodríguez">
+          </div>
+          <div class="auth-field">
+            <label class="auth-label" for="reg-email">Email</label>
+            <input class="auth-input" type="email" id="reg-email" name="email" autocomplete="email" required aria-required="true" placeholder="tu@email.com">
+          </div>
+          <div class="auth-field">
+            <label class="auth-label" for="reg-password">Contraseña</label>
+            <input class="auth-input" type="password" id="reg-password" name="password" autocomplete="new-password" required aria-required="true" placeholder="Mínimo 8 caracteres">
+            <span class="auth-hint">Al menos 8 caracteres</span>
+          </div>
+          <fieldset class="auth-field auth-tipo-fieldset">
+            <legend class="auth-label">Soy...</legend>
+            <div class="auth-tipo-grid">
+              <label class="auth-tipo-card">
+                <input type="radio" name="tipo" value="rider" checked>
+                <span class="auth-tipo-card__inner">
+                  <span class="auth-tipo-card__title">Rider</span>
+                  <span class="auth-tipo-card__desc">Quiero inscribirme a eventos y llevar el registro de mis rutas</span>
+                </span>
+              </label>
+              <label class="auth-tipo-card">
+                <input type="radio" name="tipo" value="organizer">
+                <span class="auth-tipo-card__inner">
+                  <span class="auth-tipo-card__title">Organizador / Club</span>
+                  <span class="auth-tipo-card__desc">Quiero crear y gestionar eventos para la comunidad</span>
+                </span>
+              </label>
+              <label class="auth-tipo-card">
+                <input type="radio" name="tipo" value="brand">
+                <span class="auth-tipo-card__inner">
+                  <span class="auth-tipo-card__title">Marca</span>
+                  <span class="auth-tipo-card__desc">Quiero llegar a riders y patrocinar eventos</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+          <button type="submit" class="btn btn--primary auth-submit">CREAR CUENTA</button>
+        </form>
+        <div class="auth-divider"><span>o</span></div>
+        <button class="auth-google" type="button">
+          <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z" fill="#4285F4"/>
+            <path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.909-2.259c-.806.54-1.837.86-3.047.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z" fill="#34A853"/>
+            <path d="M3.964 10.71c-.18-.54-.282-1.117-.282-1.71s.102-1.17.282-1.71V4.958H.957C.347 6.173 0 7.548 0 9s.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/>
+            <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z" fill="#EA4335"/>
+          </svg>
+          Registrarse con Google
+        </button>
+      </div>
+
+      <div class="auth-panel auth-panel--success" id="auth-panel-success" hidden>
+        <div class="auth-success__check" aria-hidden="true">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2"/>
+            <path d="M14 24l7 7 13-14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="auth-success__title">Cuenta creada</h3>
+        <p class="auth-success__text">Siguiente paso: completá tu perfil para que otros riders te conozcan.</p>
+        <a href="onboarding.html" class="btn btn--primary auth-submit">COMPLETAR MI PERFIL</a>
+        <button type="button" class="auth-skip" id="auth-skip">Hacerlo después</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    'use strict';
+
+    (function () {
+      var step1 = document.getElementById('step-1');
+      var formRider = document.getElementById('form-rider');
+      var formOrganizer = document.getElementById('form-organizer');
+      var formBrand = document.getElementById('form-brand');
+      var stepLabel = document.getElementById('step-label');
+      var dot1 = document.getElementById('step-dot-1');
+      var dot2 = document.getElementById('step-dot-2');
+
+      function showStep2(tipo) {
+        step1.style.display = 'none';
+        dot1.classList.remove('onboarding-step-indicator__dot--active');
+        dot2.classList.add('onboarding-step-indicator__dot--active');
+        stepLabel.textContent = 'Paso 2 de 2';
+
+        if (tipo === 'rider') {
+          formRider.classList.add('onboarding-form-wrap--visible');
+        } else if (tipo === 'organizer') {
+          formOrganizer.classList.add('onboarding-form-wrap--visible');
+        } else if (tipo === 'brand') {
+          formBrand.classList.add('onboarding-form-wrap--visible');
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function showStep1() {
+        step1.style.display = '';
+        dot1.classList.add('onboarding-step-indicator__dot--active');
+        dot2.classList.remove('onboarding-step-indicator__dot--active');
+        stepLabel.textContent = 'Paso 1 de 2';
+        formRider.classList.remove('onboarding-form-wrap--visible');
+        formOrganizer.classList.remove('onboarding-form-wrap--visible');
+        formBrand.classList.remove('onboarding-form-wrap--visible');
+        document.querySelectorAll('.tipo-card').forEach(function (c) {
+          c.classList.remove('tipo-card--selected');
+          c.setAttribute('aria-pressed', 'false');
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Type card clicks
+      document.querySelectorAll('.tipo-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          var tipo = card.getAttribute('data-tipo');
+          document.querySelectorAll('.tipo-card').forEach(function (c) {
+            c.classList.remove('tipo-card--selected');
+            c.setAttribute('aria-pressed', 'false');
+          });
+          card.classList.add('tipo-card--selected');
+          card.setAttribute('aria-pressed', 'true');
+          showStep2(tipo);
+        });
+      });
+
+      // Back buttons
+      var backButtons = document.querySelectorAll('.onboarding-back');
+      backButtons.forEach(function (btn) {
+        btn.addEventListener('click', showStep1);
+      });
+
+      // Form submits — redirect to profile
+      document.querySelectorAll('.onboarding-form').forEach(function (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          window.location.href = 'profile.html';
+        });
+      });
+
+      // File input previews
+      function initFilePreview(inputId, previewId, triggerId) {
+        var input = document.getElementById(inputId);
+        var preview = document.getElementById(previewId);
+        var trigger = document.getElementById(triggerId);
+        if (!input || !preview) return;
+
+        if (trigger) {
+          trigger.addEventListener('click', function () { input.click(); });
+          trigger.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); }
+          });
+        }
+
+        input.addEventListener('change', function () {
+          var file = input.files[0];
+          if (!file || !file.type.startsWith('image/')) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            preview.src = ev.target.result;
+            preview.classList.add('onboarding-file-preview--visible');
+            if (trigger) trigger.style.display = 'none';
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      initFilePreview('rider-foto', 'rider-foto-preview', 'rider-foto-trigger');
+      initFilePreview('org-logo', 'org-logo-preview', 'org-logo-trigger');
+    })();
+  </script>
+
+</body>
+</html>
