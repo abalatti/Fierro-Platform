@@ -116,7 +116,7 @@
                 </svg>
                 <div class="onboarding-file-text">
                   <span class="onboarding-file-label">Subir foto de perfil</span>
-                  <span class="onboarding-file-hint">JPG o PNG, max 5MB (opcional)</span>
+                  <span class="onboarding-file-hint">JPG o PNG · max 5MB · o arrastrá aquí</span>
                 </div>
               </div>
               <img class="onboarding-file-preview" id="rider-foto-preview" src="" alt="Vista previa de tu foto de perfil">
@@ -130,7 +130,10 @@
             <div class="onboarding-field-row">
               <div class="onboarding-field">
                 <label class="onboarding-label" for="rider-ciudad">Ciudad</label>
-                <input class="onboarding-input" type="text" id="rider-ciudad" name="ciudad" placeholder="Buenos Aires" autocomplete="off">
+                <div class="city-autocomplete-wrap">
+                  <input class="onboarding-input" type="text" id="rider-ciudad" name="ciudad" placeholder="Buenos Aires" autocomplete="off">
+                  <div class="city-dropdown" id="rider-ciudad-dropdown" hidden></div>
+                </div>
               </div>
               <div class="onboarding-field">
                 <label class="onboarding-label" for="rider-provincia">Provincia</label>
@@ -170,92 +173,33 @@
             </div>
 
             <div class="onboarding-section-divider">
-              <span class="onboarding-section-label">Tu primera moto</span>
+              <span class="onboarding-section-label">Tus motos</span>
             </div>
 
-            <div class="onboarding-field-row">
-              <div class="onboarding-field">
-                <label class="onboarding-label" for="moto-marca">Marca</label>
-                <input class="onboarding-input" type="text" id="moto-marca" name="moto-marca" placeholder="Royal Enfield" autocomplete="off">
-              </div>
-              <div class="onboarding-field">
-                <label class="onboarding-label" for="moto-modelo">Modelo</label>
-                <input class="onboarding-input" type="text" id="moto-modelo" name="moto-modelo" placeholder="Continental GT 650" autocomplete="off">
-              </div>
-            </div>
+            <div id="motos-container"></div>
 
-            <div class="onboarding-field-row">
-              <div class="onboarding-field">
-                <label class="onboarding-label" for="moto-anio">Año</label>
-                <input class="onboarding-input" type="number" id="moto-anio" name="moto-anio" min="1950" max="2026" placeholder="2022">
-              </div>
-              <div class="onboarding-field">
-                <label class="onboarding-label" for="moto-tipo">Tipo</label>
-                <select class="onboarding-select" id="moto-tipo" name="moto-tipo" aria-label="Tipo de moto">
-                  <option value="">Tipo de moto</option>
-                  <option value="naked">Naked</option>
-                  <option value="adventure">Adventure</option>
-                  <option value="cafe-racer">Café Racer</option>
-                  <option value="custom">Custom</option>
-                  <option value="scooter">Scooter</option>
-                  <option value="sport">Sport</option>
-                  <option value="touring">Touring</option>
-                  <option value="off-road">Off-road</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="onboarding-field">
-              <label class="onboarding-label" for="moto-cilindrada">Cilindrada (cc, opcional)</label>
-              <input class="onboarding-input" type="number" id="moto-cilindrada" name="moto-cilindrada" placeholder="650" min="0">
-            </div>
-
-            <div class="onboarding-section-divider">
-              <span class="onboarding-section-label">Tu experiencia</span>
-            </div>
-
-            <div class="onboarding-field">
-              <fieldset style="border:none;padding:0;margin:0;">
-                <legend class="onboarding-label">Estilos de riding</legend>
-                <div class="onboarding-checkboxes" style="margin-top:var(--space-xs);">
-                  <div class="onboarding-checkbox-option">
-                    <input type="checkbox" id="estilo-ruta" name="estilos" value="ruta">
-                    <label for="estilo-ruta">Ruta larga</label>
-                  </div>
-                  <div class="onboarding-checkbox-option">
-                    <input type="checkbox" id="estilo-aventura" name="estilos" value="aventura">
-                    <label for="estilo-aventura">Aventura y off-road</label>
-                  </div>
-                  <div class="onboarding-checkbox-option">
-                    <input type="checkbox" id="estilo-ciudad" name="estilos" value="ciudad">
-                    <label for="estilo-ciudad">Ciudad</label>
-                  </div>
-                  <div class="onboarding-checkbox-option">
-                    <input type="checkbox" id="estilo-cafe" name="estilos" value="cafe-racer">
-                    <label for="estilo-cafe">Café Racer</label>
-                  </div>
-                  <div class="onboarding-checkbox-option">
-                    <input type="checkbox" id="estilo-custom" name="estilos" value="custom">
-                    <label for="estilo-custom">Custom</label>
-                  </div>
-                  <div class="onboarding-checkbox-option">
-                    <input type="checkbox" id="estilo-pista" name="estilos" value="pista">
-                    <label for="estilo-pista">Pista</label>
-                  </div>
-                </div>
-              </fieldset>
-            </div>
-
-            <div class="onboarding-field">
-              <label class="onboarding-label" for="rider-km">Km estimados acumulados</label>
-              <select class="onboarding-select" id="rider-km" name="km" aria-label="Kilómetros estimados acumulados">
-                <option value="">Seleccioná un rango</option>
-                <option value="menos-10000">Menos de 10.000</option>
-                <option value="10000-50000">10.000 a 50.000</option>
-                <option value="50000-100000">50.000 a 100.000</option>
-                <option value="mas-100000">Mas de 100.000</option>
-              </select>
-            </div>
+            <button id="btn-add-moto" type="button"
+              style="width:100%;padding:18px;margin-top:16px;
+              background:transparent;border:1px dashed #3A3328;
+              border-radius:4px;color:#9A9590;
+              font-family:'Barlow Condensed',sans-serif;
+              font-size:1rem;letter-spacing:0.1em;
+              text-transform:uppercase;cursor:pointer;
+              display:flex;align-items:center;
+              justify-content:center;gap:12px;
+              transition:all 200ms ease;">
+              <svg width="18" height="18" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round">
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="12" cy="12" r="3"/>
+                <line x1="12" y1="2" x2="12" y2="9"/>
+                <line x1="12" y1="15" x2="12" y2="22"/>
+                <line x1="2" y1="12" x2="9" y2="12"/>
+                <line x1="15" y1="12" x2="22" y2="12"/>
+              </svg>
+              AGREGAR OTRA MOTO
+            </button>
 
             <div class="onboarding-submit-wrap">
               <button type="submit" class="btn btn--primary">GUARDAR PERFIL</button>
@@ -284,7 +228,7 @@
                 </svg>
                 <div class="onboarding-file-text">
                   <span class="onboarding-file-label">Subir logo o foto</span>
-                  <span class="onboarding-file-hint">JPG o PNG, max 5MB (opcional)</span>
+                  <span class="onboarding-file-hint">JPG o PNG · max 5MB · o arrastrá aquí</span>
                 </div>
               </div>
               <img class="onboarding-file-preview" id="org-logo-preview" src="" alt="Vista previa del logo">
@@ -318,7 +262,10 @@
             <div class="onboarding-field-row">
               <div class="onboarding-field">
                 <label class="onboarding-label" for="org-ciudad">Ciudad</label>
-                <input class="onboarding-input" type="text" id="org-ciudad" name="ciudad" placeholder="Córdoba" autocomplete="off">
+                <div class="city-autocomplete-wrap">
+                  <input class="onboarding-input" type="text" id="org-ciudad" name="ciudad" placeholder="Córdoba" autocomplete="off">
+                  <div class="city-dropdown" id="org-ciudad-dropdown" hidden></div>
+                </div>
               </div>
               <div class="onboarding-field">
                 <label class="onboarding-label" for="org-provincia">Provincia</label>
@@ -620,20 +567,12 @@
 
       // File input previews
       function initFilePreview(inputId, previewId, triggerId) {
-        var input = document.getElementById(inputId);
+        var input   = document.getElementById(inputId);
         var preview = document.getElementById(previewId);
         var trigger = document.getElementById(triggerId);
         if (!input || !preview) return;
 
-        if (trigger) {
-          trigger.addEventListener('click', function () { input.click(); });
-          trigger.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); }
-          });
-        }
-
-        input.addEventListener('change', function () {
-          var file = input.files[0];
+        function loadFile(file) {
           if (!file || !file.type.startsWith('image/')) return;
           var reader = new FileReader();
           reader.onload = function (ev) {
@@ -642,11 +581,341 @@
             if (trigger) trigger.style.display = 'none';
           };
           reader.readAsDataURL(file);
-        });
+        }
+
+        if (trigger) {
+          trigger.addEventListener('click', function () { input.click(); });
+          trigger.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); }
+          });
+
+          document.querySelectorAll('.onboarding-file-trigger').forEach(box => {
+            ['dragenter', 'dragover'].forEach(evt => {
+              box.addEventListener(evt, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                box.style.border = '2px solid #B8722A';
+                box.style.background = '#2E2A22';
+                box.style.transform = 'scale(1.02)';
+              });
+            });
+            box.addEventListener('dragleave', (e) => {
+              e.preventDefault();
+              if (!box.contains(e.relatedTarget)) {
+                box.style.border = '';
+                box.style.background = '';
+                box.style.transform = '';
+              }
+            });
+            box.addEventListener('drop', (e) => {
+              e.preventDefault();
+              box.style.border = '';
+              box.style.background = '';
+              box.style.transform = '';
+              const file = e.dataTransfer.files[0];
+              if (file && file.type.startsWith('image/')) {
+                const input = box.querySelector('input[type="file"]');
+                if (input) {
+                  const dt = new DataTransfer();
+                  dt.items.add(file);
+                  input.files = dt.files;
+                  input.dispatchEvent(new Event('change'));
+                }
+              }
+            });
+          });
+        }
+
+        input.addEventListener('change', function () { loadFile(input.files[0]); });
       }
 
       initFilePreview('rider-foto', 'rider-foto-preview', 'rider-foto-trigger');
       initFilePreview('org-logo', 'org-logo-preview', 'org-logo-trigger');
+
+      var CIUDADES = [
+        'Alta Gracia','Almirante Brown','Allen','Avellaneda','Azul',
+        'Bahía Blanca','Bariloche','Barranqueras','Bell Ville','Berazategui',
+        'Buenos Aires','Caleta Olivia','Campana','Cañada de Gómez','Catamarca',
+        'Cipolletti','Ciudad Autónoma de Buenos Aires','Comodoro Rivadavia',
+        'Concordia','Corrientes','Cutral Co','Córdoba','Eldorado',
+        'Esperanza','Esquel','Florencio Varela','Formosa','General Roca',
+        'General San Martín','Godoy Cruz','Goya','Gualeguaychú','Guaymallén',
+        'Hurlingham','Ituzaingó','Jesús María','Junín','La Banda','La Matanza',
+        'La Plata','La Rioja','Lanús','Las Heras','Libertador General San Martín',
+        'Lomas de Zamora','Luján','Luján de Cuyo','Maipú','Mar del Plata',
+        'Mendoza','Merlo','Metán','Moreno','Morón','Necochea','Neuquén',
+        'Oberá','Olavarría','Orán','Palpalá','Paraná','Pergamino',
+        'Pilar','Posadas','Presidencia Roque Sáenz Peña','Puerto Iguazú',
+        'Puerto Madryn','Quilmes','Rawson','Reconquista','Resistencia',
+        'Río Colorado','Río Cuarto','Río Gallegos','Río Grande','Rivadavia',
+        'Roca','Rosario','Salta','San Carlos de Bariloche','San Fernando',
+        'San Isidro','San Juan','San Luis','San Martín','San Martín de los Andes',
+        'San Miguel de Tucumán','San Nicolás de los Arroyos','San Rafael',
+        'San Salvador de Jujuy','Santa Fe','Santa Rosa','Santa Rosa de Calchines',
+        'Santiago del Estero','Santo Tomé','Tandil','Tartagal','Termas de Río Hondo',
+        'Tigre','Trelew','Tres Arroyos','Tucumán','Ushuaia','Venado Tuerto',
+        'Vicente López','Viedma','Villa Ángela','Villa Carlos Paz','Villa La Angostura',
+        'Villa María','Villa Mercedes','Villa Nueva','Villaguay','Zárate','Zapala'
+      ];
+
+      function normCity(str) {
+        return str.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+      }
+
+      const CIUDAD_PROVINCIA = {
+        'Buenos Aires': 'Buenos Aires',
+        'La Plata': 'Buenos Aires',
+        'Mar del Plata': 'Buenos Aires',
+        'Quilmes': 'Buenos Aires',
+        'Lanús': 'Buenos Aires',
+        'Lomas de Zamora': 'Buenos Aires',
+        'Almirante Brown': 'Buenos Aires',
+        'Merlo': 'Buenos Aires',
+        'Moreno': 'Buenos Aires',
+        'Tigre': 'Buenos Aires',
+        'San Isidro': 'Buenos Aires',
+        'Campana': 'Buenos Aires',
+        'Bahía Blanca': 'Buenos Aires',
+        'Tandil': 'Buenos Aires',
+        'Florencio Varela': 'Buenos Aires',
+        'Berazategui': 'Buenos Aires',
+        'Cañada de Gómez': 'Buenos Aires',
+        'Ciudad Autónoma de Buenos Aires': 'CABA',
+        'Córdoba': 'Córdoba',
+        'Villa Carlos Paz': 'Córdoba',
+        'Alta Gracia': 'Córdoba',
+        'Río Cuarto': 'Córdoba',
+        'Villa María': 'Córdoba',
+        'Rosario': 'Santa Fe',
+        'Santa Fe': 'Santa Fe',
+        'Venado Tuerto': 'Santa Fe',
+        'Reconquista': 'Santa Fe',
+        'Resistencia': 'Chaco',
+        'Presidencia Roque Sáenz Peña': 'Chaco',
+        'Mendoza': 'Mendoza',
+        'San Rafael': 'Mendoza',
+        'Godoy Cruz': 'Mendoza',
+        'Luján de Cuyo': 'Mendoza',
+        'Tucumán': 'Tucumán',
+        'San Miguel de Tucumán': 'Tucumán',
+        'Salta': 'Salta',
+        'Jujuy': 'Jujuy',
+        'San Salvador de Jujuy': 'Jujuy',
+        'Neuquén': 'Neuquén',
+        'Bariloche': 'Río Negro',
+        'San Carlos de Bariloche': 'Río Negro',
+        'Viedma': 'Río Negro',
+        'Cipolletti': 'Río Negro',
+        'Rawson': 'Chubut',
+        'Comodoro Rivadavia': 'Chubut',
+        'Trelew': 'Chubut',
+        'Río Gallegos': 'Santa Cruz',
+        'Caleta Olivia': 'Santa Cruz',
+        'Ushuaia': 'Tierra del Fuego',
+        'Río Grande': 'Tierra del Fuego',
+        'Posadas': 'Misiones',
+        'Corrientes': 'Corrientes',
+        'Paraná': 'Entre Ríos',
+        'Concordia': 'Entre Ríos',
+        'San Juan': 'San Juan',
+        'San Luis': 'San Luis',
+        'La Rioja': 'La Rioja',
+        'Catamarca': 'Catamarca',
+        'Santiago del Estero': 'Santiago del Estero',
+        'Formosa': 'Formosa',
+        'Santa Rosa': 'La Pampa'
+      };
+
+      function initCityAutocomplete(inputId, dropdownId) {
+        var input    = document.getElementById(inputId);
+        var dropdown = document.getElementById(dropdownId);
+        var wrap     = input ? input.closest('.city-autocomplete-wrap') : null;
+        if (!input || !dropdown) return;
+
+        var activeIdx = -1;
+
+        var PIN_SVG = '<svg class="city-pin" width="12" height="14" viewBox="0 0 12 14" fill="none" aria-hidden="true">' +
+          '<path d="M6 0C3.79 0 2 1.79 2 4c0 3 4 8 4 8s4-5 4-8c0-2.21-1.79-4-4-4zm0 5.5C5.17 5.5 4.5 4.83 4.5 4S5.17 2.5 6 2.5 7.5 3.17 7.5 4 6.83 5.5 6 5.5z" fill="currentColor"/></svg>';
+
+        function getItems() {
+          return Array.from(dropdown.querySelectorAll('.city-option'));
+        }
+
+        function openDropdown() {
+          dropdown.hidden = false;
+          if (wrap) wrap.classList.add('is-open');
+        }
+
+        function closeDropdown() {
+          dropdown.hidden = true;
+          dropdown.innerHTML = '';
+          activeIdx = -1;
+          if (wrap) wrap.classList.remove('is-open');
+        }
+
+        function showDropdown(query) {
+          var norm = normCity(query);
+          if (!norm) { closeDropdown(); return; }
+          var matches = CIUDADES.filter(function (c) {
+            return normCity(c).indexOf(norm) !== -1;
+          }).slice(0, 7);
+
+          if (!matches.length) {
+            dropdown.innerHTML = '<div class="city-no-results">No encontramos esa ciudad</div>';
+            openDropdown();
+            activeIdx = -1;
+            return;
+          }
+
+          dropdown.innerHTML = matches.map(function (c) {
+            return `<div class="city-option" data-value="${c}" style="padding:10px 14px;cursor:pointer;font-size:0.875rem;color:#E8E0D0;border-bottom:1px solid #2E2E2E;transition:background 100ms ease,color 100ms ease;" onmouseover="this.style.background='rgba(184,114,42,0.15)';this.style.color='#B8722A';" onmouseout="this.style.background='';this.style.color='#E8E0D0';">${c}</div>`;
+          }).join('');
+          openDropdown();
+          activeIdx = -1;
+
+          getItems().forEach(function (item) {
+            item.addEventListener('mousedown', function (e) {
+              e.preventDefault();
+              pick(item.dataset.value);
+            });
+          });
+        }
+
+        function pick(value) {
+          input.value = value;
+          closeDropdown();
+          input.focus();
+          const provincia = CIUDAD_PROVINCIA[value];
+          const provinciaSelect = document.getElementById(inputId.replace('-ciudad', '-provincia'));
+          if (provincia && provinciaSelect) {
+            provinciaSelect.value = provincia;
+            Array.from(provinciaSelect.options).forEach(option => {
+              if (option.value !== provincia && option.value !== '') {
+                option.disabled = true;
+                option.style.display = 'none';
+              } else {
+                option.disabled = false;
+                option.style.display = '';
+              }
+            });
+          }
+        }
+
+        function highlight(idx) {
+          getItems().forEach(function (el, i) {
+            el.classList.toggle('is-active', i === idx);
+          });
+        }
+
+        input.addEventListener('input', (e) => {
+          if (e.target.value === '') {
+            const provinciaSelect = document.getElementById(inputId.replace('-ciudad', '-provincia'));
+            if (provinciaSelect) {
+              Array.from(provinciaSelect.options).forEach(option => {
+                option.disabled = false;
+                option.style.display = '';
+              });
+              provinciaSelect.value = '';
+            }
+          }
+          showDropdown(e.target.value);
+        });
+        input.addEventListener('focus', function () { if (input.value) showDropdown(input.value); });
+        input.addEventListener('blur',  function () { setTimeout(closeDropdown, 150); });
+        input.addEventListener('keydown', function (e) {
+          var items = getItems();
+          if (!items.length) return;
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            activeIdx = Math.min(activeIdx + 1, items.length - 1);
+            highlight(activeIdx);
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            activeIdx = Math.max(activeIdx - 1, 0);
+            highlight(activeIdx);
+          } else if (e.key === 'Enter' && activeIdx >= 0) {
+            e.preventDefault();
+            pick(items[activeIdx].dataset.value);
+          } else if (e.key === 'Escape') {
+            closeDropdown();
+          }
+        });
+      }
+
+      initCityAutocomplete('rider-ciudad', 'rider-ciudad-dropdown');
+      initCityAutocomplete('org-ciudad',   'org-ciudad-dropdown');
+
+      let motoCount = 1;
+      const motosContainer = document.getElementById('motos-container');
+
+      var TIPO_OPTS = [
+        ['', 'Tipo de moto'], ['naked', 'Naked'], ['adventure', 'Adventure'],
+        ['cafe-racer', 'Café Racer'], ['custom', 'Custom'], ['scooter', 'Scooter'],
+        ['sport', 'Sport'], ['touring', 'Touring'], ['off-road', 'Off-road']
+      ].map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('');
+
+      function createMotoBlock(index) {
+        const div = document.createElement('div');
+        div.className = 'moto-block';
+        div.style.position = 'relative';
+        div.style.marginBottom = '32px';
+        div.style.paddingBottom = '32px';
+        div.style.borderBottom = '1px solid #2E2E2E';
+        div.dataset.index = index;
+        div.innerHTML = `
+          <h4 style="font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:16px;color:#E8E0D0;">MOTO ${index}</h4>
+          ${index > 1 ? `<button class="btn-remove-moto" type="button" aria-label="Eliminar moto" style="position:absolute;top:0;right:0;padding:14px;background:none;border:none;color:#504840;cursor:pointer;display:flex;align-items:center;transition:color 150ms ease,transform 150ms ease;"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="1" y1="1" x2="13" y2="13"/><line x1="13" y1="1" x2="1" y2="13"/></svg></button>` : ''}
+          <div class="onboarding-field-row">
+            <div class="onboarding-field">
+              <label class="onboarding-label" for="moto-${index}-marca">Marca</label>
+              <input class="onboarding-input" type="text" id="moto-${index}-marca" name="moto-${index}-marca" placeholder="Royal Enfield" autocomplete="off">
+            </div>
+            <div class="onboarding-field">
+              <label class="onboarding-label" for="moto-${index}-modelo">Modelo</label>
+              <input class="onboarding-input" type="text" id="moto-${index}-modelo" name="moto-${index}-modelo" placeholder="Continental GT 650" autocomplete="off">
+            </div>
+          </div>
+          <div class="onboarding-field-row">
+            <div class="onboarding-field">
+              <label class="onboarding-label" for="moto-${index}-anio">Año</label>
+              <input class="onboarding-input" type="number" id="moto-${index}-anio" name="moto-${index}-anio" min="1950" max="2026" placeholder="2022">
+            </div>
+            <div class="onboarding-field">
+              <label class="onboarding-label" for="moto-${index}-tipo">Tipo</label>
+              <select class="onboarding-select" id="moto-${index}-tipo" name="moto-${index}-tipo">${TIPO_OPTS}</select>
+            </div>
+          </div>
+          <div class="onboarding-field">
+            <label class="onboarding-label" for="moto-${index}-cilindrada">Cilindrada (cc, opcional)</label>
+            <input class="onboarding-input" type="number" id="moto-${index}-cilindrada" name="moto-${index}-cilindrada" placeholder="650" min="0">
+          </div>
+        `;
+        if (index > 1) {
+          div.querySelector('.btn-remove-moto')
+            .addEventListener('click', () => {
+              div.remove();
+              renumberMotos();
+            });
+        }
+        return div;
+      }
+
+      function renumberMotos() {
+        document.querySelectorAll('.moto-block')
+          .forEach((block, i) => {
+            const title = block.querySelector('h4');
+            if (title) title.textContent = 'MOTO ' + (i + 1);
+          });
+      }
+
+      document.getElementById('btn-add-moto')
+        .addEventListener('click', () => {
+          motoCount++;
+          const block = createMotoBlock(motoCount);
+          motosContainer.appendChild(block);
+        });
+
+      motosContainer.appendChild(createMotoBlock(1));
     })();
   </script>
 

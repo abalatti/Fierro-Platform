@@ -1,80 +1,68 @@
 'use strict';
 
-/* === FILTER STATE === */
+/* === ESTADO === */
 
-var activeFilters = {
-  search: '',
-  motoType: '',
-  zone: '',
-  month: ''
-};
+var currentStatus = 'proximos'; // 'proximos' | 'todos' | 'anteriores'
 
-/* === FILTER LOGIC === */
+/* === FECHA === */
 
-function getFilterValues() {
-  return {
-    search: document.getElementById('filter-search').value.trim().toLowerCase(),
-    motoType: document.getElementById('filter-type').value,
-    zone: document.getElementById('filter-zone').value,
-    month: document.getElementById('filter-month').value
-  };
+function isPast(event) {
+  var today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return new Date(event.date + 'T00:00:00') < today;
 }
 
-function applyEventFilter(event, filters) {
-  if (filters.search) {
-    var haystack = [event.name, event.description, event.organizer, event.location]
-      .join(' ')
-      .toLowerCase();
-    if (haystack.indexOf(filters.search) === -1) return false;
-  }
+/* === FILTRADO === */
 
-  if (filters.motoType && event.motoType !== filters.motoType) return false;
-  if (filters.zone && event.zone !== filters.zone) return false;
-  if (filters.month && event.date.indexOf(filters.month) !== 0) return false;
-
-  return true;
+function getByStatus(status) {
+  var all = fetchEvents();
+  if (status === 'proximos')   return all.filter(function (e) { return !isPast(e); });
+  if (status === 'anteriores') return all.filter(function (e) { return isPast(e); });
+  return all; // 'todos'
 }
 
-function filterEvents(events, filters) {
-  return events.filter(function (event) {
-    return applyEventFilter(event, filters);
+function applyTextFilters(events) {
+  var search   = document.getElementById('filter-search').value.trim().toLowerCase();
+  var motoType = document.getElementById('filter-type').value;
+  var zone     = document.getElementById('filter-zone').value;
+  var month    = document.getElementById('filter-month').value;
+
+  return events.filter(function (e) {
+    if (search) {
+      var hay = (e.name + ' ' + e.description + ' ' + e.organizer + ' ' + e.location).toLowerCase();
+      if (hay.indexOf(search) === -1) return false;
+    }
+    if (motoType && e.motoType !== motoType) return false;
+    if (zone     && e.zone     !== zone)     return false;
+    if (month    && e.date.indexOf(month) !== 0) return false;
+    return true;
   });
 }
 
 function sortByDate(events) {
-  return events.slice().sort(function (a, b) {
+  var sorted = events.slice().sort(function (a, b) {
     return new Date(a.date) - new Date(b.date);
   });
+  return currentStatus === 'anteriores' ? sorted.reverse() : sorted;
 }
 
-function hasActiveFilters(filters) {
-  return filters.search || filters.motoType || filters.zone || filters.month;
-}
+/* === RENDER === */
 
-/* === RENDERING === */
-
-function updateCount(filtered, total) {
-  var countEl = document.getElementById('events-count');
-  if (!countEl) return;
-
-  if (filtered === total) {
-    countEl.innerHTML = '<strong>' + total + '</strong> eventos';
-  } else {
-    countEl.innerHTML =
-      '<strong>' + filtered + '</strong> de <strong>' + total + '</strong> eventos';
-  }
-}
-
-function renderEventsGrid(events) {
-  var grid = document.getElementById('events-grid');
+function render() {
+  var grid  = document.getElementById('events-grid');
   var empty = document.getElementById('events-empty');
-
+  var countEl = document.getElementById('events-count');
   if (!grid) return;
 
-  var sorted = sortByDate(events);
-  var total = fetchEvents().length;
+  var statusPool = getByStatus(currentStatus);
+  var filtered   = applyTextFilters(statusPool);
+  var sorted     = sortByDate(filtered);
 
-  updateCount(sorted.length, total);
+  if (countEl) {
+    countEl.innerHTML = sorted.length === statusPool.length
+      ? '<strong>' + statusPool.length + '</strong> eventos'
+      : '<strong>' + sorted.length + '</strong> de <strong>' + statusPool.length + '</strong> eventos';
+  }
 
   if (sorted.length === 0) {
     grid.innerHTML = '';
@@ -87,43 +75,59 @@ function renderEventsGrid(events) {
   }
 }
 
-/* === FILTER HANDLERS === */
+/* === TABS === */
 
-function applyFilters() {
-  activeFilters = getFilterValues();
-  var filtered = filterEvents(fetchEvents(), activeFilters);
-  renderEventsGrid(filtered);
+function initTabs() {
+  var tabs = Array.from(document.querySelectorAll('.status-tab'));
+  if (!tabs.length) return;
+
+  tabs.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      currentStatus = btn.getAttribute('data-status');
+
+      tabs.forEach(function (t) {
+        t.classList.remove('status-tab--active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('status-tab--active');
+      btn.setAttribute('aria-selected', 'true');
+
+      render();
+    });
+  });
 }
 
-function clearAllFilters() {
-  document.getElementById('filter-search').value = '';
-  document.getElementById('filter-type').value = '';
-  document.getElementById('filter-zone').value = '';
-  document.getElementById('filter-month').value = '';
-  applyFilters();
+/* === FILTROS DE TEXTO / ZONA / MES === */
+
+function initFilterControls() {
+  var search   = document.getElementById('filter-search');
+  var type     = document.getElementById('filter-type');
+  var zone     = document.getElementById('filter-zone');
+  var month    = document.getElementById('filter-month');
+  var clearBtn = document.getElementById('clear-filters');
+
+  if (!search) return;
+
+  search.addEventListener('input',  render);
+  type.addEventListener('change',   render);
+  zone.addEventListener('change',   render);
+  month.addEventListener('change',  render);
+
+  if (clearBtn) {
+    clearBtn.addEventListener('click', function () {
+      search.value = '';
+      type.value   = '';
+      zone.value   = '';
+      month.value  = '';
+      render();
+    });
+  }
 }
 
 /* === INIT === */
 
-function initFilters() {
-  var searchInput = document.getElementById('filter-search');
-  var typeSelect = document.getElementById('filter-type');
-  var zoneSelect = document.getElementById('filter-zone');
-  var monthInput = document.getElementById('filter-month');
-  var clearBtn = document.getElementById('clear-filters');
-
-  if (!searchInput) return;
-
-  searchInput.addEventListener('input', applyFilters);
-  typeSelect.addEventListener('change', applyFilters);
-  zoneSelect.addEventListener('change', applyFilters);
-  monthInput.addEventListener('change', applyFilters);
-
-  if (clearBtn) {
-    clearBtn.addEventListener('click', clearAllFilters);
-  }
-
-  renderEventsGrid(fetchEvents());
-}
-
-document.addEventListener('DOMContentLoaded', initFilters);
+document.addEventListener('DOMContentLoaded', function () {
+  initTabs();
+  initFilterControls();
+  render();
+});

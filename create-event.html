@@ -13,6 +13,16 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/create-event.css">
   <link rel="stylesheet" href="css/auth.css">
+
+  <!-- Auth guard: redirige al home si no hay sesión activa -->
+  <script type="module">
+    import { supabase } from './js/supabase.js'
+    const { data: { session } } = await supabase.auth.getSession()
+    if (!session) {
+      sessionStorage.setItem('fierro_pending_action', 'create-event')
+      window.location.replace('index.html')
+    }
+  </script>
 </head>
 <body>
 
@@ -400,7 +410,7 @@
 
   <script src="js/main.js" defer></script>
   <script src="js/create-event.js" defer></script>
-  <script src="js/auth.js" defer></script>
+  <script type="module" src="js/auth.js"></script>
 
   <!-- AUTH MODAL -->
   <div class="auth-modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" hidden>

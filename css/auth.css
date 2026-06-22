@@ -199,6 +199,12 @@
   color: var(--color-text-muted);
 }
 
+.auth-form-error {
+  font-size: var(--text-sm);
+  color: var(--color-error);
+  margin-bottom: var(--space-sm);
+}
+
 /* Submit button */
 .auth-submit {
   width: 100%;

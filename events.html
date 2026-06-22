@@ -117,6 +117,12 @@
     <section class="events-section">
       <div class="container">
 
+        <div class="status-tabs" role="tablist" aria-label="Estado del evento">
+          <button class="status-tab status-tab--active" role="tab" data-status="proximos" aria-selected="true">PRÓXIMOS</button>
+          <button class="status-tab" role="tab" data-status="todos" aria-selected="false">TODOS</button>
+          <button class="status-tab" role="tab" data-status="anteriores" aria-selected="false">ANTERIORES</button>
+        </div>
+
         <div class="events-meta">
           <p class="events-count" id="events-count" aria-live="polite" aria-atomic="true">
             <!-- Populated by events-filter.js -->
@@ -207,7 +213,7 @@
   <script src="js/events-data.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/events-filter.js" defer></script>
-  <script src="js/auth.js" defer></script>
+  <script type="module" src="js/auth.js"></script>
 
   <script>
     'use strict';

@@ -65,6 +65,7 @@
       <div class="detail-hero__overlay" aria-hidden="true"></div>
       <div class="detail-hero__info">
         <div class="detail-hero__inner">
+          <span class="detail-finished-badge" id="detail-finished-badge" hidden>FINALIZADO</span>
           <span class="detail-hero__tag" id="hero-tag"></span>
           <h1 class="detail-hero__title" id="hero-title"></h1>
           <a class="detail-hero__organizer" id="hero-organizer" href="profile.html?id=1"></a>
@@ -124,6 +125,7 @@
                 Las fotos se subirán después del evento.
               </p>
             </div>
+            <div class="detail-gallery-grid" id="detail-gallery-grid" hidden></div>
           </section>
 
         </div>
@@ -194,7 +196,7 @@
 
             <div class="detail-inscriptos">
               <span class="detail-inscriptos__count" id="detail-inscriptos">—</span>
-              <span class="detail-inscriptos__label">Inscriptos confirmados</span>
+              <span class="detail-inscriptos__label" id="detail-inscriptos-label">Inscriptos confirmados</span>
             </div>
 
             <hr class="detail-separator">
@@ -248,6 +250,12 @@
 
       </div>
     </div>
+
+    <!-- Comments (finished events only) -->
+    <section class="detail-comments-section container" id="detail-comments-section" hidden>
+      <h2 class="detail-section-title">Lo que dijeron los riders</h2>
+      <div class="detail-comments-list" id="detail-comments-list"></div>
+    </section>
 
   </main>
 
@@ -340,8 +348,8 @@
 
   <script src="js/events-data.js" defer></script>
   <script src="js/main.js" defer></script>
-  <script src="js/event-detail.js" defer></script>
-  <script src="js/auth.js" defer></script>
+  <script type="module" src="js/event-detail.js"></script>
+  <script type="module" src="js/auth.js"></script>
 
   <!-- AUTH MODAL -->
   <div class="auth-modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" hidden>

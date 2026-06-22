@@ -151,7 +151,17 @@ const EVENTS_DATA = [
     inscriptos: 56,
     meetingPoint: "Av. del Libertador 1800, San Isidro, Buenos Aires, Argentina",
     marcaExclusiva: "Triumph",
-    photos: []
+    photos: [
+      "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80",
+      "https://images.unsplash.com/photo-1609630875171-b1321377ee65?w=800&q=80",
+      "https://images.unsplash.com/photo-1563720223809-b2e0af1f6d6b?w=800&q=80",
+      "https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?w=800&q=80"
+    ],
+    comments: [
+      { autor: "Martín R.", apodo: "El Fierrero", texto: "Una jornada increíble, nos vemos el año que viene!", fecha: "2026-06-15" },
+      { autor: "Pablo S.", apodo: "Rueda Libre", texto: "El punto de encuentro estuvo perfecto. Llegamos 40 motos.", fecha: "2026-06-15" },
+      { autor: "Laura M.", apodo: "La Patrona", texto: "Primera vez que venía y no fue la última. Comunidad de diez.", fecha: "2026-06-16" }
+    ]
   },
   {
     id: 11,
@@ -199,14 +209,22 @@ function formatDate(dateStr) {
   return date.getDate() + ' ' + months[date.getMonth()] + ' ' + date.getFullYear();
 }
 
+function isEventPast(event) {
+  var today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return new Date(event.date + 'T00:00:00') < today;
+}
+
 function buildEventCard(event) {
+  var isFinished = isEventPast(event);
   return (
-    '<a class="event-card" href="event-detail.html?id=' + event.id + '">' +
+    '<a class="event-card' + (isFinished ? ' event-card--finished' : '') + '" href="event-detail.html?id=' + event.id + '">' +
       '<div class="event-card__image-wrap">' +
         '<img src="' + event.image + '" alt="' + event.name + '" class="event-card__image" loading="lazy">' +
         '<div class="event-card__tags">' +
           '<span class="event-card__tag">' + event.motoType + '</span>' +
           (event.marcaExclusiva ? '<span class="event-card__tag event-card__tag--brand">SOLO ' + event.marcaExclusiva.toUpperCase() + '</span>' : '') +
+          (isFinished ? '<span class="event-card__tag event-card__tag--finished">FINALIZADO</span>' : '') +
         '</div>' +
       '</div>' +
       '<div class="event-card__body">' +

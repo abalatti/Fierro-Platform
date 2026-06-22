@@ -1,4 +1,6 @@
-'use strict';
+import { supabase } from './supabase.js'
+
+var _openEnroll = null
 
 document.addEventListener('DOMContentLoaded', function () {
   var urlParts = window.location.href.split('?');
@@ -20,9 +22,20 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   populatePage(event);
-  initEnrollModal(event);
+  if (isEventPast(event)) {
+    initFinishedState(event);
+  } else {
+    initEnrollModal(event);
+    initWeather(event);
+  }
   initShareButton(event);
-  initWeather(event);
+});
+
+// Cuando auth.js resuelve el login con acción pendiente 'enroll', abrimos el modal
+document.addEventListener('fierro:auth-success', function (e) {
+  if (e.detail && e.detail.action === 'enroll' && typeof _openEnroll === 'function') {
+    _openEnroll();
+  }
 });
 
 function showNotFound() {
@@ -60,7 +73,63 @@ function populatePage(event) {
 
   if (event.photos && event.photos.length > 0) {
     document.getElementById('gallery-empty').hidden = true;
-    // gallery rendering would go here in a future version
+  }
+}
+
+function isEventPast(event) {
+  var today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return new Date(event.date + 'T00:00:00') < today;
+}
+
+function initFinishedState(event) {
+  var badge = document.getElementById('detail-finished-badge');
+  if (badge) badge.hidden = false;
+
+  var enrollBtn = document.getElementById('btn-enroll');
+  if (enrollBtn) {
+    enrollBtn.disabled = true;
+    enrollBtn.textContent = 'Evento finalizado';
+  }
+
+  var weatherEl = document.getElementById('detail-weather');
+  if (weatherEl) weatherEl.hidden = true;
+
+  var label = document.getElementById('detail-inscriptos-label');
+  if (label) label.textContent = 'Asistentes totales';
+
+  if (event.photos && event.photos.length > 0) {
+    var galleryEmpty = document.getElementById('gallery-empty');
+    if (galleryEmpty) galleryEmpty.hidden = true;
+
+    var galleryGrid = document.getElementById('detail-gallery-grid');
+    if (galleryGrid) {
+      galleryGrid.hidden = false;
+      galleryGrid.innerHTML = event.photos.map(function (url, i) {
+        return '<a class="detail-gallery-item" href="' + url + '" target="_blank" rel="noopener">' +
+          '<img src="' + url + '" alt="Foto ' + (i + 1) + ' del evento" loading="lazy">' +
+          '</a>';
+      }).join('');
+    }
+  }
+
+  if (event.comments && event.comments.length > 0) {
+    var commentsSection = document.getElementById('detail-comments-section');
+    var commentsList = document.getElementById('detail-comments-list');
+
+    if (commentsSection) commentsSection.hidden = false;
+    if (commentsList) {
+      commentsList.innerHTML = event.comments.map(function (c) {
+        return '<div class="detail-comment">' +
+          '<div class="detail-comment__header">' +
+            '<span class="detail-comment__author">' + c.autor + '</span>' +
+            '<span class="detail-comment__apodo">' + c.apodo + '</span>' +
+            '<span class="detail-comment__date">' + formatDate(c.fecha) + '</span>' +
+          '</div>' +
+          '<p class="detail-comment__text">' + c.texto + '</p>' +
+        '</div>';
+      }).join('');
+    }
   }
 }
 
@@ -91,15 +160,9 @@ function initEnrollModal(event) {
     var last = focusable[focusable.length - 1];
     if (e.key === 'Tab') {
       if (e.shiftKey) {
-        if (document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        }
+        if (document.activeElement === first) { e.preventDefault(); last.focus(); }
       } else {
-        if (document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
+        if (document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     }
   }
@@ -119,7 +182,22 @@ function initEnrollModal(event) {
     openBtn.focus();
   }
 
-  openBtn.addEventListener('click', openEnroll);
+  // Exponemos openEnroll para que fierro:auth-success pueda invocarlo
+  _openEnroll = openEnroll;
+
+  // Click en INSCRIBIRME: verificar sesión primero
+  openBtn.addEventListener('click', async function () {
+    var result = await supabase.auth.getSession();
+    if (!result.data.session) {
+      // Guardar intención y abrir modal de auth
+      sessionStorage.setItem('fierro_pending_action', 'enroll');
+      var ingresarBtn = document.getElementById('btn-ingresar');
+      if (ingresarBtn) ingresarBtn.click();
+      return;
+    }
+    openEnroll();
+  });
+
   if (overlay) overlay.addEventListener('click', closeEnroll);
   if (closeBtn) closeBtn.addEventListener('click', closeEnroll);
 
@@ -199,23 +277,17 @@ function initWeather(event) {
   )
     .then(function (res) { return res.json(); })
     .then(function (data) {
-      if (data.cod !== '200') {
-        renderWeatherError(container);
-        return;
-      }
+      if (data.cod !== '200') { renderWeatherError(container); return; }
       var forecast = closestForecast(data.list, event.date);
       renderWeather(container, forecast);
     })
-    .catch(function () {
-      renderWeatherError(container);
-    });
+    .catch(function () { renderWeatherError(container); });
 }
 
 function closestForecast(list, dateStr) {
   var target = new Date(dateStr + 'T12:00:00').getTime();
   return list.reduce(function (best, item) {
-    return Math.abs(item.dt * 1000 - target) < Math.abs(best.dt * 1000 - target)
-      ? item : best;
+    return Math.abs(item.dt * 1000 - target) < Math.abs(best.dt * 1000 - target) ? item : best;
   });
 }
 
@@ -252,36 +324,20 @@ function renderWeather(container, f) {
 }
 
 function weatherAlert(id, windKmh) {
-  if (id >= 200 && id < 300) {
-    return '⚠️ Tormenta eléctrica. No es recomendable salir en moto.';
-  }
-  if (id >= 300 && id < 400) {
-    return '⚠️ Se esperan lloviznas. Llevá el equipo impermeable.';
-  }
-  if (id >= 500 && id < 600) {
-    return '⚠️ Se esperan lluvias. Llevá el equipo impermeable y manejá con precaución.';
-  }
-  if (id >= 600 && id < 700) {
-    return '⚠️ Posibles nevadas o hielo en ruta. Verificá el estado del camino.';
-  }
-  if (id >= 700 && id < 800) {
-    return '⚠️ Baja visibilidad en ruta. Manejá con precaución.';
-  }
-  if (windKmh > 50) {
-    return '⚠️ Vientos fuertes (' + windKmh + ' km/h). Atención en autopistas y rutas.';
-  }
-  if (id === 800) {
-    return '✅ Cielo despejado. ¡Día ideal para rodar!';
-  }
-  if (id > 800) {
-    return '✅ Buen tiempo para rodar.';
-  }
+  if (id >= 200 && id < 300) return 'Tormenta eléctrica. No es recomendable salir en moto.';
+  if (id >= 300 && id < 400) return 'Se esperan lloviznas. Llevá el equipo impermeable.';
+  if (id >= 500 && id < 600) return 'Se esperan lluvias. Llevá el equipo impermeable y manejá con precaución.';
+  if (id >= 600 && id < 700) return 'Posibles nevadas o hielo en ruta. Verificá el estado del camino.';
+  if (id >= 700 && id < 800) return 'Baja visibilidad en ruta. Manejá con precaución.';
+  if (windKmh > 50) return 'Vientos fuertes (' + windKmh + ' km/h). Atención en autopistas y rutas.';
+  if (id === 800) return 'Cielo despejado. Día ideal para rodar.';
+  if (id > 800) return 'Buen tiempo para rodar.';
   return '';
 }
 
 function renderWeatherError(container) {
   container.innerHTML =
-    '<p class="detail-weather__error">No se pudo obtener el clima para este evento.</p>';
+    '<p class="detail-weather__error">No pudimos cargar el clima. Revisá tu conexión.</p>';
 }
 
 function showToast(msg) {
@@ -289,7 +345,5 @@ function showToast(msg) {
   if (!toast) return;
   toast.textContent = msg;
   toast.classList.add('toast--visible');
-  setTimeout(function () {
-    toast.classList.remove('toast--visible');
-  }, 3000);
+  setTimeout(function () { toast.classList.remove('toast--visible'); }, 3000);
 }

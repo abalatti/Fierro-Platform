@@ -9,18 +9,22 @@ Objetivo: validar el concepto visualmente.
 - [x] Página de perfil de usuario (profile.html) — mock, sin auth
 - [x] Página de crear evento (create-event.html) — formulario, sin backend
 - [x] Página Para Marcas (brands.html) — landing de propuesta de valor B2B
-- [ ] Estado de inscripción en detalle de evento — mock
-- [ ] Galería post-evento — estado vacío bien diseñado
+- [x] Estado de inscripción en detalle de evento — mock
+- [x] Galería post-evento — estado vacío bien diseñado
+- [x] Sistema de estados activo/finalizado — tabs en listado, vista especial en detalle (fotos, comentarios, badge)
+- [x] Auth real con Supabase — email/password + Google OAuth
+- [x] Inscripción y crear evento con gate de auth (redirect post-login)
 
-## v2 — Requiere backend
-Ver plan completo en docs/v2-plan.md
+## v2 — Plataforma real con Supabase (Sprint 1 completo)
+Ver schema completo, flujos de auth y orden de implementación en docs/v2-plan.md.
 
-Funcionalidades bloqueadas sin backend:
-- Auth real (Supabase Auth + Google OAuth)
-- Perfiles dinámicos por usuario
-- Inscripciones persistidas con contador en tiempo real
-- Publicación de eventos en base de datos
-- Galería post-evento con Supabase Storage
+Pendiente en v2:
+- Perfiles dinámicos por usuario (Sprint 2)
+- Inscripciones persistidas con contador en tiempo real (Sprint 3)
+- Publicación de eventos en base de datos (Sprint 3)
+- Galería post-evento con upload real a Supabase Storage (Sprint 4)
+- Comentarios post-evento en base de datos (Sprint 4)
+- Campo `estado` automático por fecha en base de datos
 - Formulario de contacto de marcas funcional
 - API key del clima en edge function (seguridad)
 - SEO dinámico por evento (SSR o pre-rendering)
