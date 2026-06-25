@@ -46,7 +46,22 @@
         <div class="profile-hero">
 
           <div class="profile-avatar-wrap">
-            <img class="profile-avatar" id="profile-foto" src="" alt="Foto de perfil del rider">
+            <a href="onboarding.html" class="profile-edit-btn" id="profile-edit-btn" hidden>Editar perfil</a>
+            <button class="profile-avatar-btn" id="profile-foto-btn" aria-label="Ver foto ampliada" hidden>
+              <img class="profile-avatar" id="profile-foto" src="" alt="Foto de perfil del rider">
+            </button>
+            <div class="profile-avatar-placeholder" id="profile-avatar-placeholder"></div>
+          </div>
+
+          <!-- Lightbox -->
+          <div class="profile-lightbox" id="profile-lightbox" hidden aria-modal="true" role="dialog" aria-label="Foto ampliada">
+            <div class="profile-lightbox__overlay" id="profile-lightbox-overlay"></div>
+            <button class="profile-lightbox__close" id="profile-lightbox-close" aria-label="Cerrar">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
+            <img class="profile-lightbox__img" id="profile-lightbox-img" src="" alt="Foto de perfil ampliada">
           </div>
 
           <div class="profile-info">
@@ -107,6 +122,7 @@
             <div class="profile-estilos" id="profile-estilos">
               <!-- Tags de estilos de riding, populated by JS -->
             </div>
+
           </div>
 
         </div>
@@ -208,7 +224,8 @@
 
   <script src="js/events-data.js" defer></script>
   <script src="js/main.js" defer></script>
-  <script src="js/profile.js" defer></script>
+  <script type="module" src="js/profile.js"></script>
+  <script type="module" src="js/supabase.js"></script>
   <script type="module" src="js/auth.js"></script>
 
   <!-- AUTH MODAL -->

@@ -376,7 +376,8 @@
   </main>
 
   <script src="js/main.js" defer></script>
-  <script src="js/auth.js" defer></script>
+  <script type="module" src="js/supabase.js"></script>
+  <script type="module" src="js/auth.js"></script>
 
   <!-- AUTH MODAL -->
   <div class="auth-modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" hidden>
@@ -493,6 +494,11 @@
     </div>
   </div>
 
+  <script type="module">
+    import { supabase } from './js/supabase.js'
+    window.__supabase = supabase
+  </script>
+
   <script>
     'use strict';
 
@@ -557,13 +563,130 @@
         btn.addEventListener('click', showStep1);
       });
 
-      // Form submits — redirect to profile
-      document.querySelectorAll('.onboarding-form').forEach(function (form) {
-        form.addEventListener('submit', function (e) {
-          e.preventDefault();
-          window.location.href = 'profile.html';
-        });
-      });
+      // Form submits
+      var formRiderEl    = document.getElementById('form-rider')
+      var formOrganizerEl = document.getElementById('form-organizer')
+      var formBrandEl    = document.getElementById('form-brand')
+
+      var riderForm = formRiderEl    ? formRiderEl.querySelector('form.onboarding-form')    : null
+      var orgForm   = formOrganizerEl ? formOrganizerEl.querySelector('form.onboarding-form') : null
+      var brandForm = formBrandEl    ? formBrandEl.querySelector('form.onboarding-form')    : null
+
+      async function saveProfile(updates) {
+        var sb = window.__supabase
+        if (!sb) { window.location.href = 'profile.html'; return }
+        var sessionRes = await sb.auth.getSession()
+        var session = sessionRes.data.session
+        if (!session) { window.location.href = 'profile.html'; return }
+
+        if (Object.keys(updates).length) {
+          var res = await sb.from('profiles').update(updates).eq('id', session.user.id)
+          if (res.error) console.error('[FIERRO] Error guardando perfil:', res.error)
+        }
+        window.location.href = 'profile.html'
+      }
+
+      function getAvatarDataUrl(fileInputId) {
+        var input = document.getElementById(fileInputId)
+        var file = input && input.files[0]
+        if (!file) return Promise.resolve(null)
+        return createImageBitmap(file).then(function (bitmap) {
+          var MAX = 1200
+          var ratio = Math.min(MAX / bitmap.width, MAX / bitmap.height, 1)
+          var cw = Math.max(1, Math.round(bitmap.width * ratio))
+          var ch = Math.max(1, Math.round(bitmap.height * ratio))
+          var canvas = document.createElement('canvas')
+          canvas.width  = cw
+          canvas.height = ch
+          canvas.getContext('2d').drawImage(bitmap, 0, 0, cw, ch)
+          bitmap.close()
+          return canvas.toDataURL('image/jpeg', 0.85)
+        }).catch(function (e) {
+          alert('La foto no pudo procesarse. Usá una imagen JPG o PNG (no HEIC). En Mac: abrí la foto en Preview → Archivo → Exportar → JPEG.')
+          return null
+        })
+      }
+
+      if (riderForm) {
+        riderForm.addEventListener('submit', async function (e) {
+          e.preventDefault()
+          var btn = riderForm.querySelector('[type="submit"]')
+          if (btn) { btn.textContent = 'GUARDANDO...'; btn.disabled = true }
+
+          var updates = {}
+          var apodo    = document.getElementById('rider-apodo')
+          var ciudad   = document.getElementById('rider-ciudad')
+          var provincia = document.getElementById('rider-provincia')
+          var bio      = document.getElementById('rider-bio')
+          if (apodo    && apodo.value.trim())    updates.apodo    = apodo.value.trim()
+          if (ciudad   && ciudad.value.trim())   updates.ciudad   = ciudad.value.trim()
+          if (provincia && provincia.value)      updates.provincia = provincia.value
+          if (bio      && bio.value.trim())      updates.bio      = bio.value.trim()
+
+          var motos = []
+          document.querySelectorAll('#motos-container .moto-block').forEach(function (block, i) {
+            var marca  = block.querySelector('input[name*="-marca"]')
+            var modelo = block.querySelector('input[name*="-modelo"]')
+            var mVal   = marca  ? marca.value.trim()  : ''
+            var moVal  = modelo ? modelo.value.trim() : ''
+            if (!mVal && !moVal) return
+            var anioEl = block.querySelector('input[name*="-anio"]')
+            var tipoEl = block.querySelector('select[name*="-tipo"]')
+            var ccEl   = block.querySelector('input[name*="-cilindrada"]')
+            motos.push({
+              marca:        mVal,
+              modelo:       moVal,
+              anio:         anioEl ? parseInt(anioEl.value) || null : null,
+              tipo:         tipoEl ? tipoEl.value : '',
+              cilindrada:   ccEl   ? parseInt(ccEl.value)  || null : null,
+              es_principal: i === 0
+            })
+          })
+          if (motos.length) updates.motos = motos
+
+          var avatarUrl = await getAvatarDataUrl('rider-foto')
+          if (avatarUrl) updates.avatar_url = avatarUrl
+
+          await saveProfile(updates)
+        })
+      }
+
+      if (orgForm) {
+        orgForm.addEventListener('submit', async function (e) {
+          e.preventDefault()
+          var btn = orgForm.querySelector('[type="submit"]')
+          if (btn) { btn.textContent = 'GUARDANDO...'; btn.disabled = true }
+
+          var updates = {}
+          var ciudad    = document.getElementById('org-ciudad')
+          var provincia = document.getElementById('org-provincia')
+          var bio       = document.getElementById('org-descripcion')
+          var instagram = document.getElementById('org-instagram')
+          if (ciudad    && ciudad.value.trim())    updates.ciudad        = ciudad.value.trim()
+          if (provincia && provincia.value)        updates.provincia     = provincia.value
+          if (bio       && bio.value.trim())       updates.bio           = bio.value.trim()
+          if (instagram && instagram.value.trim()) updates.instagram_url = instagram.value.trim()
+
+          var avatarUrl = await getAvatarDataUrl('org-logo')
+          if (avatarUrl) updates.avatar_url = avatarUrl
+
+          await saveProfile(updates)
+        })
+      }
+
+      if (brandForm) {
+        brandForm.addEventListener('submit', async function (e) {
+          e.preventDefault()
+          var btn = brandForm.querySelector('[type="submit"]')
+          if (btn) { btn.textContent = 'GUARDANDO...'; btn.disabled = true }
+
+          var updates = {}
+          var website = document.getElementById('brand-website')
+          if (website && website.value.trim()) updates.website_url = website.value.trim()
+
+          await saveProfile(updates)
+        })
+      }
 
       // File input previews
       function initFilePreview(inputId, previewId, triggerId) {
@@ -833,9 +956,10 @@
             e.preventDefault();
             activeIdx = Math.max(activeIdx - 1, 0);
             highlight(activeIdx);
-          } else if (e.key === 'Enter' && activeIdx >= 0) {
+          } else if (e.key === 'Enter') {
             e.preventDefault();
-            pick(items[activeIdx].dataset.value);
+            var idx = activeIdx >= 0 ? activeIdx : 0;
+            pick(items[idx].dataset.value);
           } else if (e.key === 'Escape') {
             closeDropdown();
           }
@@ -844,6 +968,52 @@
 
       initCityAutocomplete('rider-ciudad', 'rider-ciudad-dropdown');
       initCityAutocomplete('org-ciudad',   'org-ciudad-dropdown');
+
+      var MARCAS_MOTO = [
+        'Aprilia','Bajaj','Benelli','Beta','BMW','Can-Am','CFMoto',
+        'Ducati','Gilera','Harley-Davidson','Hero','Honda','Husqvarna',
+        'Indian','Jawa','Kawasaki','KTM','Kymco','Loncin','Mash',
+        'Moto Guzzi','Mutt','Piaggio','Royal Enfield','Rieju','Suzuki',
+        'Triumph','Ural','Vespa','Voge','Yamaha','Zanella'
+      ];
+
+      function initMarcaAutocomplete(inputId, dropdownId) {
+        var input    = document.getElementById(inputId);
+        var dropdown = document.getElementById(dropdownId);
+        var wrap     = input ? input.closest('.city-autocomplete-wrap') : null;
+        if (!input || !dropdown) return;
+        var activeIdx = -1;
+        function getItems() { return Array.from(dropdown.querySelectorAll('.city-option')); }
+        function openDropdown() { dropdown.hidden = false; if (wrap) wrap.classList.add('is-open'); }
+        function closeDropdown() { dropdown.hidden = true; dropdown.innerHTML = ''; activeIdx = -1; if (wrap) wrap.classList.remove('is-open'); }
+        function normStr(s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+        function showDropdown(query) {
+          var norm = normStr(query);
+          if (!norm) { closeDropdown(); return; }
+          var matches = MARCAS_MOTO.filter(function (m) { return normStr(m).indexOf(norm) !== -1; }).slice(0, 7);
+          if (!matches.length) { closeDropdown(); return; }
+          dropdown.innerHTML = matches.map(function (m) {
+            return '<div class="city-option" data-value="' + m + '" style="padding:10px 14px;cursor:pointer;font-size:0.875rem;color:#E8E0D0;border-bottom:1px solid #2E2E2E;transition:background 100ms ease,color 100ms ease;" onmouseover="this.style.background=\'rgba(184,114,42,0.15)\';this.style.color=\'#B8722A\';" onmouseout="this.style.background=\'\';this.style.color=\'#E8E0D0\';">' + m + '</div>';
+          }).join('');
+          openDropdown();
+          activeIdx = -1;
+          getItems().forEach(function (item) {
+            item.addEventListener('mousedown', function (e) { e.preventDefault(); input.value = item.dataset.value; closeDropdown(); input.focus(); });
+          });
+        }
+        function highlight(idx) { getItems().forEach(function (el, i) { el.classList.toggle('is-active', i === idx); }); }
+        input.addEventListener('input', function (e) { showDropdown(e.target.value); });
+        input.addEventListener('focus', function () { if (input.value) showDropdown(input.value); });
+        input.addEventListener('blur',  function () { setTimeout(closeDropdown, 150); });
+        input.addEventListener('keydown', function (e) {
+          var items = getItems();
+          if (!items.length) return;
+          if (e.key === 'ArrowDown') { e.preventDefault(); activeIdx = Math.min(activeIdx + 1, items.length - 1); highlight(activeIdx); }
+          else if (e.key === 'ArrowUp') { e.preventDefault(); activeIdx = Math.max(activeIdx - 1, 0); highlight(activeIdx); }
+          else if (e.key === 'Enter') { e.preventDefault(); var idx = activeIdx >= 0 ? activeIdx : 0; input.value = items[idx].dataset.value; closeDropdown(); input.focus(); }
+          else if (e.key === 'Escape') { closeDropdown(); }
+        });
+      }
 
       let motoCount = 1;
       const motosContainer = document.getElementById('motos-container');
@@ -868,7 +1038,10 @@
           <div class="onboarding-field-row">
             <div class="onboarding-field">
               <label class="onboarding-label" for="moto-${index}-marca">Marca</label>
-              <input class="onboarding-input" type="text" id="moto-${index}-marca" name="moto-${index}-marca" placeholder="Royal Enfield" autocomplete="off">
+              <div class="city-autocomplete-wrap">
+                <input class="onboarding-input" type="text" id="moto-${index}-marca" name="moto-${index}-marca" placeholder="Royal Enfield" autocomplete="off">
+                <div class="city-dropdown" id="moto-${index}-marca-dropdown" hidden></div>
+              </div>
             </div>
             <div class="onboarding-field">
               <label class="onboarding-label" for="moto-${index}-modelo">Modelo</label>
@@ -913,11 +1086,91 @@
           motoCount++;
           const block = createMotoBlock(motoCount);
           motosContainer.appendChild(block);
+          initMarcaAutocomplete('moto-' + motoCount + '-marca', 'moto-' + motoCount + '-marca-dropdown');
         });
 
       motosContainer.appendChild(createMotoBlock(1));
+      initMarcaAutocomplete('moto-1-marca', 'moto-1-marca-dropdown');
+
+      // Pre-fill form when user already has a profile (e.g. coming from "Editar perfil")
+      function waitForSupabase(cb, deadline) {
+        if (window.__supabase) { cb(window.__supabase); return; }
+        if (Date.now() > deadline) return;
+        setTimeout(function () { waitForSupabase(cb, deadline); }, 50);
+      }
+
+      waitForSupabase(async function (sb) {
+        var sessionRes = await sb.auth.getSession();
+        var session = sessionRes.data.session;
+        if (!session) return;
+
+        var { data: profile } = await sb.from('profiles').select('*').eq('id', session.user.id).single();
+        if (!profile) return;
+
+        var tipo = profile.user_type || 'rider';
+        showStep2(tipo);
+        document.title = 'Editar perfil — FIERRO';
+
+        if (tipo === 'rider') {
+          var apodoEl    = document.getElementById('rider-apodo');
+          var ciudadEl   = document.getElementById('rider-ciudad');
+          var provinciaEl = document.getElementById('rider-provincia');
+          var bioEl      = document.getElementById('rider-bio');
+          if (apodoEl    && profile.apodo)    apodoEl.value    = profile.apodo;
+          if (ciudadEl   && profile.ciudad)   ciudadEl.value   = profile.ciudad;
+          if (provinciaEl && profile.provincia) provinciaEl.value = profile.provincia;
+          if (bioEl      && profile.bio)      bioEl.value      = profile.bio;
+
+          if (profile.avatar_url) {
+            var prevEl  = document.getElementById('rider-foto-preview');
+            var trigEl  = document.getElementById('rider-foto-trigger');
+            if (prevEl) { prevEl.src = profile.avatar_url; prevEl.classList.add('onboarding-file-preview--visible'); }
+            if (trigEl) trigEl.style.display = 'none';
+          }
+
+          var motos = Array.isArray(profile.motos) ? profile.motos : [];
+          if (motos.length > 0) {
+            motosContainer.innerHTML = '';
+            motoCount = 0;
+            motos.forEach(function (moto) {
+              motoCount++;
+              var block = createMotoBlock(motoCount);
+              motosContainer.appendChild(block);
+              initMarcaAutocomplete('moto-' + motoCount + '-marca', 'moto-' + motoCount + '-marca-dropdown');
+              var marcaEl  = block.querySelector('[id$="-marca"]');
+              var modeloEl = block.querySelector('[id$="-modelo"]');
+              var anioEl   = block.querySelector('[id$="-anio"]');
+              var tipoEl   = block.querySelector('[id$="-tipo"]');
+              var ccEl     = block.querySelector('[id$="-cilindrada"]');
+              if (marcaEl  && moto.marca)      marcaEl.value  = moto.marca;
+              if (modeloEl && moto.modelo)     modeloEl.value = moto.modelo;
+              if (anioEl   && moto.anio)       anioEl.value   = moto.anio;
+              if (tipoEl   && moto.tipo)       tipoEl.value   = moto.tipo;
+              if (ccEl     && moto.cilindrada) ccEl.value     = moto.cilindrada;
+            });
+          }
+        } else if (tipo === 'organizer') {
+          var ciudadEl    = document.getElementById('org-ciudad');
+          var provinciaEl = document.getElementById('org-provincia');
+          var bioEl       = document.getElementById('org-descripcion');
+          var igEl        = document.getElementById('org-instagram');
+          if (ciudadEl    && profile.ciudad)       ciudadEl.value    = profile.ciudad;
+          if (provinciaEl && profile.provincia)    provinciaEl.value = profile.provincia;
+          if (bioEl       && profile.bio)          bioEl.value       = profile.bio;
+          if (igEl        && profile.instagram_url) igEl.value       = profile.instagram_url;
+
+          if (profile.avatar_url) {
+            var prevEl = document.getElementById('org-logo-preview');
+            var trigEl = document.getElementById('org-logo-trigger');
+            if (prevEl) { prevEl.src = profile.avatar_url; prevEl.classList.add('onboarding-file-preview--visible'); }
+            if (trigEl) trigEl.style.display = 'none';
+          }
+        }
+      }, Date.now() + 5000);
     })();
   </script>
+
+
 
 </body>
 </html>

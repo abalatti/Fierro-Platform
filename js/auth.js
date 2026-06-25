@@ -26,6 +26,11 @@ supabase.auth.onAuthStateChange(function (event, session) {
   }
 })
 
+// Inicializar nav al recargar la página sin esperar el evento
+supabase.auth.getSession().then(function (result) {
+  updateNavState(result.data.session)
+})
+
 // ─── PENDING ACTION ───────────────────────────────────────────────────────────
 
 function handlePendingAction() {
@@ -322,11 +327,19 @@ if (formRegister) {
     submitBtn.disabled = false
 
     if (error) {
-      showFormError(panelRegister,
-        error.message.includes('already registered')
-          ? 'Ya existe una cuenta con ese email.'
-          : 'No pudimos crear la cuenta. Intentá de nuevo.'
-      )
+      console.error('[FIERRO] signUp error:', error.message, error)
+      const msg = error.message || ''
+      let userMsg = 'No pudimos crear la cuenta. Intentá de nuevo.'
+      if (msg.includes('already registered') || msg.includes('User already registered')) {
+        userMsg = 'Ya existe una cuenta con ese email.'
+      } else if (msg.includes('Password should be')) {
+        userMsg = 'La contraseña no cumple los requisitos mínimos.'
+      } else if (msg.includes('rate limit') || msg.includes('too many')) {
+        userMsg = 'Demasiados intentos. Esperá unos minutos.'
+      } else if (msg.includes('email')) {
+        userMsg = 'El email no es válido o ya está en uso.'
+      }
+      showFormError(panelRegister, userMsg)
       return
     }
 
