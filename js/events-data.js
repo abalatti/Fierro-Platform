@@ -201,6 +201,18 @@ function fetchEvents() {
   return EVENTS_DATA;
 }
 
+/* === SECURITY === */
+
+function escapeHtml(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 /* === UTILITIES === */
 
 function formatDate(dateStr) {
@@ -215,26 +227,28 @@ function isEventPast(event) {
   return new Date(event.date + 'T00:00:00') < today;
 }
 
+window.isEventPast = isEventPast;
+
 function buildEventCard(event) {
   var isFinished = isEventPast(event);
   return (
-    '<a class="event-card' + (isFinished ? ' event-card--finished' : '') + '" href="event-detail.html?id=' + event.id + '">' +
+    '<a class="event-card' + (isFinished ? ' event-card--finished' : '') + '" href="event-detail.html?id=' + escapeHtml(String(event.id)) + '">' +
       '<div class="event-card__image-wrap">' +
-        '<img src="' + event.image + '" alt="' + event.name + '" class="event-card__image" loading="lazy">' +
+        '<img src="' + escapeHtml(event.image) + '" alt="' + escapeHtml(event.name) + '" class="event-card__image" loading="lazy">' +
         '<div class="event-card__tags">' +
-          '<span class="event-card__tag">' + event.motoType + '</span>' +
-          (event.marcaExclusiva ? '<span class="event-card__tag event-card__tag--brand">SOLO ' + event.marcaExclusiva.toUpperCase() + '</span>' : '') +
+          '<span class="event-card__tag">' + escapeHtml(event.motoType) + '</span>' +
+          (event.marcaExclusiva ? '<span class="event-card__tag event-card__tag--brand">SOLO ' + escapeHtml(event.marcaExclusiva.toUpperCase()) + '</span>' : '') +
           (isFinished ? '<span class="event-card__tag event-card__tag--finished">FINALIZADO</span>' : '') +
         '</div>' +
       '</div>' +
       '<div class="event-card__body">' +
         '<div class="event-card__meta">' +
-          '<span class="event-card__date">' + formatDate(event.date) + '</span>' +
-          '<span class="event-card__location">' + event.location + '</span>' +
+          '<span class="event-card__date">' + escapeHtml(formatDate(event.date)) + '</span>' +
+          '<span class="event-card__location">' + escapeHtml(event.location) + '</span>' +
         '</div>' +
-        '<h3 class="event-card__title">' + event.name + '</h3>' +
-        '<p class="event-card__organizer">' + event.organizer + '</p>' +
-        '<p class="event-card__desc">' + event.description + '</p>' +
+        '<h3 class="event-card__title">' + escapeHtml(event.name) + '</h3>' +
+        '<p class="event-card__organizer">' + escapeHtml(event.organizer) + '</p>' +
+        '<p class="event-card__desc">' + escapeHtml(event.description) + '</p>' +
       '</div>' +
     '</a>'
   );

@@ -195,6 +195,33 @@ function initEnrollModal(event) {
       if (ingresarBtn) ingresarBtn.click();
       return;
     }
+
+    // Pre-rellenar campos del modal con datos del usuario
+    var user = result.data.session.user;
+    var nameEl  = document.getElementById('enroll-name');
+    var emailEl = document.getElementById('enroll-email');
+    var motoEl  = document.getElementById('enroll-moto');
+
+    if (nameEl && !nameEl.value) {
+      nameEl.value = (user.user_metadata && user.user_metadata.full_name) || user.email || '';
+    }
+    if (emailEl && !emailEl.value) {
+      emailEl.value = user.email || '';
+    }
+    if (motoEl && !motoEl.value) {
+      try {
+        var profileRes = await supabase.from('profiles').select('motos').eq('id', user.id).single();
+        if (profileRes.data && Array.isArray(profileRes.data.motos) && profileRes.data.motos.length > 0) {
+          var principal = profileRes.data.motos.find(function (m) { return m.es_principal; }) || profileRes.data.motos[0];
+          if (principal) {
+            motoEl.value = ([principal.marca, principal.modelo].filter(Boolean).join(' ')).trim();
+          }
+        }
+      } catch (err) {
+        // No bloqueamos el flujo si falla el fetch de motos
+      }
+    }
+
     openEnroll();
   });
 
@@ -267,7 +294,7 @@ function initWeather(event) {
   }
 
   var parts = event.location.split(',');
-  var city = parts[parts.length - 1].trim();
+  var city = parts[0].trim();
 
   fetch(
     'https://api.openweathermap.org/data/2.5/forecast' +

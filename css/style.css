@@ -194,15 +194,7 @@ h1, h2, h3, h4, h5 {
   align-items: center;
   justify-content: space-between;
   height: 100%;
-  max-width: var(--container-max);
-  margin: 0 auto;
-  padding: 0 var(--space-md);
-}
-
-@media (min-width: 768px) {
-  .nav__container {
-    padding: 0 var(--space-xl);
-  }
+  padding: 0 var(--space-xl);
 }
 
 .nav__logo {
@@ -235,6 +227,10 @@ h1, h2, h3, h4, h5 {
 }
 
 .nav__link:hover {
+  color: var(--color-text-primary);
+}
+
+.nav__link[aria-current="page"] {
   color: var(--color-text-primary);
 }
 

@@ -20,7 +20,31 @@ function initContactForm() {
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+
+    var requiredFields = form.querySelectorAll('[required]');
+    var hasError = false;
+
+    requiredFields.forEach(function (field) {
+      field.classList.remove('is-error');
+      if (!field.value.trim()) {
+        field.classList.add('is-error');
+        hasError = true;
+      }
+    });
+
+    if (hasError) return;
+
     openSuccessModal();
+  });
+
+  // Clear error on input
+  form.querySelectorAll('[required]').forEach(function (field) {
+    field.addEventListener('input', function () {
+      if (field.value.trim()) field.classList.remove('is-error');
+    });
+    field.addEventListener('change', function () {
+      if (field.value.trim()) field.classList.remove('is-error');
+    });
   });
 }
 

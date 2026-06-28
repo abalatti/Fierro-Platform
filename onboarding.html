@@ -53,7 +53,7 @@
         <div id="step-1">
           <div class="onboarding-header">
             <span class="onboarding-header__eyebrow">Bienvenido a FIERRO</span>
-            <h1 class="onboarding-header__title">¿Como entras a FIERRO?</h1>
+            <h1 class="onboarding-header__title">¿Cómo entras a FIERRO?</h1>
             <p class="onboarding-header__subtitle">
               Elegi el tipo de cuenta que mejor te representa.
               Esto define lo que podés hacer en la plataforma.
@@ -80,7 +80,7 @@
                 <li class="tipo-card__benefit">Moderá las fotos post-evento</li>
                 <li class="tipo-card__benefit">Panel de tu organización</li>
               </ul>
-              <span class="tipo-card__note">Verificacion gratuita para clubes</span>
+              <span class="tipo-card__note">Verificación gratuita para clubes</span>
             </button>
 
             <button class="tipo-card" data-tipo="brand" type="button" aria-pressed="false">
@@ -213,7 +213,7 @@
         <div class="onboarding-form-wrap" id="form-organizer">
           <div class="onboarding-header">
             <span class="onboarding-header__eyebrow">Tu perfil</span>
-            <h2 class="onboarding-form__title">Completa el perfil de tu organizacion</h2>
+            <h2 class="onboarding-form__title">Completá el perfil de tu organización</h2>
           </div>
 
           <form class="onboarding-form" novalidate>
@@ -384,7 +384,7 @@
     <div class="auth-modal__overlay" id="auth-overlay"></div>
     <div class="auth-modal__panel">
 
-      <button class="auth-modal__close" id="auth-close" aria-label="Cerrar sesión">
+      <button class="auth-modal__close" id="auth-close" aria-label="Cerrar">
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M15 5L5 15M5 5l10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
         </svg>
@@ -658,10 +658,12 @@
           if (btn) { btn.textContent = 'GUARDANDO...'; btn.disabled = true }
 
           var updates = {}
+          var nombre    = document.getElementById('org-nombre')
           var ciudad    = document.getElementById('org-ciudad')
           var provincia = document.getElementById('org-provincia')
           var bio       = document.getElementById('org-descripcion')
           var instagram = document.getElementById('org-instagram')
+          if (nombre    && nombre.value.trim())    updates.nombre        = nombre.value.trim()
           if (ciudad    && ciudad.value.trim())    updates.ciudad        = ciudad.value.trim()
           if (provincia && provincia.value)        updates.provincia     = provincia.value
           if (bio       && bio.value.trim())       updates.bio           = bio.value.trim()
@@ -681,8 +683,16 @@
           if (btn) { btn.textContent = 'GUARDANDO...'; btn.disabled = true }
 
           var updates = {}
-          var website = document.getElementById('brand-website')
-          if (website && website.value.trim()) updates.website_url = website.value.trim()
+          var nombre         = document.getElementById('brand-nombre')
+          var categoria      = document.getElementById('brand-categoria')
+          var website        = document.getElementById('brand-website')
+          var contactoNombre = document.getElementById('brand-contacto-nombre')
+          var contactoEmail  = document.getElementById('brand-contacto-email')
+          if (nombre         && nombre.value.trim())         updates.nombre          = nombre.value.trim()
+          if (categoria      && categoria.value)             updates.categoria       = categoria.value
+          if (website        && website.value.trim())        updates.website_url     = website.value.trim()
+          if (contactoNombre && contactoNombre.value.trim()) updates.contacto_nombre = contactoNombre.value.trim()
+          if (contactoEmail  && contactoEmail.value.trim())  updates.contacto_email  = contactoEmail.value.trim()
 
           await saveProfile(updates)
         })

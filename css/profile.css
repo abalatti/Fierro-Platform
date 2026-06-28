@@ -193,6 +193,24 @@
   background: var(--color-gold-bg);
 }
 
+.profile-badge--organizer {
+  color: var(--color-accent);
+  border-color: var(--color-border-accent);
+  background: var(--color-accent-dim);
+}
+
+.profile-badge--brand {
+  color: #C9A84C;
+  border-color: rgba(201, 168, 76, 0.3);
+  background: rgba(201, 168, 76, 0.15);
+}
+
+.profile-badge--admin {
+  color: #C0392B;
+  border-color: rgba(192, 57, 43, 0.3);
+  background: rgba(192, 57, 43, 0.15);
+}
+
 .profile-apodo {
   font-family: var(--font-heading);
   font-size: var(--text-xl);

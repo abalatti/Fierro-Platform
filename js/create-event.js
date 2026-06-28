@@ -215,4 +215,5 @@ function closeSuccessModal() {
   if (!modal) return;
   modal.classList.remove('is-open');
   document.body.style.overflow = '';
+  window.location.href = 'events.html';
 }

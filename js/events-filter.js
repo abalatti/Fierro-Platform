@@ -4,20 +4,12 @@
 
 var currentStatus = 'proximos'; // 'proximos' | 'todos' | 'anteriores'
 
-/* === FECHA === */
-
-function isPast(event) {
-  var today = new Date();
-  today.setHours(0, 0, 0, 0);
-  return new Date(event.date + 'T00:00:00') < today;
-}
-
 /* === FILTRADO === */
 
 function getByStatus(status) {
   var all = fetchEvents();
-  if (status === 'proximos')   return all.filter(function (e) { return !isPast(e); });
-  if (status === 'anteriores') return all.filter(function (e) { return isPast(e); });
+  if (status === 'proximos')   return all.filter(function (e) { return !window.isEventPast(e); });
+  if (status === 'anteriores') return all.filter(function (e) { return window.isEventPast(e); });
   return all; // 'todos'
 }
 
@@ -127,6 +119,12 @@ function initFilterControls() {
 /* === INIT === */
 
 document.addEventListener('DOMContentLoaded', function () {
+  var monthInput = document.getElementById('filter-month');
+  if (monthInput) {
+    var now = new Date();
+    monthInput.min = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+  }
+
   initTabs();
   initFilterControls();
   render();

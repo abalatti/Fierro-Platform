@@ -404,3 +404,11 @@
   justify-content: center;
   padding: 16px;
 }
+
+/* === ERROR STATE === */
+.brands-form-input.is-error,
+.brands-form-select.is-error,
+.brands-form-textarea.is-error {
+  border-color: rgba(192, 57, 43, 0.6);
+  box-shadow: 0 0 0 2px rgba(192, 57, 43, 0.12);
+}

@@ -4,7 +4,7 @@
   min-height: 100vh;
   display: flex;
   align-items: center;
-  padding: var(--space-4xl) 0;
+  padding: var(--space-4xl) 0 calc(var(--space-4xl) + 15vh);
 }
 
 .hero__video-wrap {
@@ -32,6 +32,7 @@
   z-index: 1;
   width: 100%;
   max-width: 680px;
+  margin: 0;
   padding: 0 var(--space-md);
   display: flex;
   flex-direction: column;
@@ -42,6 +43,7 @@
   .hero__content {
     padding: 0 var(--space-xl);
     max-width: 720px;
+    margin: 0;
   }
 }
 
